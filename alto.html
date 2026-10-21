@@ -1,271 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALTO Research | Coming Soon</title>
+    <meta name="description"
+        content="ALTO: advanced algorithmic research by Bryce Kunschick. Coming soon.">
+    <link rel="canonical" href="https://brycekunschick.com/alto">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bryce Kunschick">
+    <meta property="og:title" content="ALTO Research | Coming Soon">
+    <meta property="og:description" content="ALTO: advanced algorithmic research by Bryce Kunschick. Coming soon.">
+    <meta property="og:url" content="https://brycekunschick.com/alto">
+    <meta property="og:image" content="https://brycekunschick.com/img/share-alto.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ALTO: advanced algorithmic research, coming soon">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#070B18">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="manifest" href="img/site.webmanifest">
+    <script src="js/site.js" defer></script>
+    <script src="js/alto.js" defer></script>
 </head>
 
-<body class="dark-mode">
+<body id="top" class="theme-dark">
+    <canvas class="alto-field" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <canvas id="particleCanvas"></canvas>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="index.html" class="wordmark">Bryce Kunschick</a>
 
-    <header class="navbar">
-        <div class="container nav-container">
-
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-
-            <a href="index.html" class="logo">
-                <span class="logo-initials">BK</span>
-                <span class="logo-text">Bryce Kunschick</span>
-            </a>
-
-            <a href="contact.html" class="mobile-contact-btn">Contact</a>
-
-            <nav class="nav-menu">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="about.html" class="nav-link">About Me</a>
-                <a href="fishing-dashboard.html" class="nav-link">Fishing Dashboard</a>
-                <a href="my-projects.html" class="nav-link">My Projects</a>
-                <a href="contact.html" class="nav-link btn-nav-cta desktop-cta">Contact</a>
+            <nav class="site-nav" aria-label="Primary">
+                <a href="about.html">About</a>
+                <a href="my-projects.html">Projects</a>
+                <a href="fishing-dashboard.html">Fishing Dashboard</a>
+                <a href="contact.html">Contact</a>
+                <a href="index.html" class="game-link" data-mode="game"><svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 4h10v1h1v1h1v5h-1v1h-3v-1H5v1H2v-1H1V6h1V5h1zM4 7v1H3v1h1v1h1V9h1V8H5V7zm7 0v1h1V7zm-1 2v1h1V9zm2 0v1h1V9z" />
+                    </svg>Game Mode</a>
             </nav>
 
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+                <span class="menu-toggle-open">Menu</span>
+                <span class="menu-toggle-close">Close</span>
+            </button>
         </div>
     </header>
 
-    <main class="alto-container">
-        <div class="alto-content fade-in-up">
-            <div class="logo-wrapper">
-                <img src="img/alto.png" alt="ALTO Logo" class="alto-logo">
+    <div class="menu" id="menu" hidden>
+        <nav class="wrap menu-inner" aria-label="Mobile">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="my-projects.html">Projects</a>
+            <a href="fishing-dashboard.html">Fishing Dashboard</a>
+            <a href="alto.html" aria-current="page">ALTO Research</a>
+            <a href="contact.html">Contact</a>
+            <a href="index.html" data-mode="game">Game Mode</a>
+        </nav>
+        <div class="wrap menu-foot">
+            <a href="mailto:kunschickbryce@gmail.com">kunschickbryce@gmail.com</a>
+            <span>
+                <a href="https://github.com/brycekunschick" target="_blank" rel="noopener"><svg class="i-brand" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+                <a href="https://www.linkedin.com/in/brycekunschick/" target="_blank" rel="noopener"><svg class="i-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01z"/></svg>LinkedIn</a>
+            </span>
+        </div>
+    </div>
+
+    <main id="main" class="alto">
+        <div class="wrap alto-inner">
+            <img class="alto-logo intro-in" src="img/alto-logo.webp" alt="ALTO" width="840" height="219">
+            <h1 class="intro-in" style="--d: 160ms">Coming soon</h1>
+            <p class="alto-sub mono intro-in" style="--d: 300ms">Advanced algorithmic research</p>
+            <div class="alto-actions intro-in" style="--d: 440ms">
+                <a class="button is-ghost" href="index.html">Back to home</a>
             </div>
-            <h1 class="glow-text">Coming Soon</h1>
-            <p class="alto-subtitle">Advanced Algorithmic Research</p>
-            <a href="index.html" class="btn btn-outline-light">Back to Home</a>
         </div>
     </main>
 
-    <footer>
-        <div class="container footer-container">
-            <div class="footer-left">
-                <p>&copy; 2025 Bryce Kunschick</p>
-                <a href="mailto:kunschickbryce@gmail.com" class="footer-email">kunschickbryce@gmail.com</a>
-            </div>
-            <div class="footer-right">
-                <a href="https://www.linkedin.com/in/brycekunschick/" target="_blank"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/brycekunschick" target="_blank"><i class="fab fa-github"></i></a>
+    <footer class="site-foot">
+        <div class="wrap">
+            <div class="site-foot-inner">
+                <span>&copy; 2026 Bryce Kunschick</span>
+                <span class="site-foot-links">
+                    <a href="https://github.com/brycekunschick" target="_blank" rel="noopener"><svg class="i-brand" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+                    <a href="#top">Back to top</a>
+                </span>
             </div>
         </div>
     </footer>
-
-    <script>
-        // --- 1. Animation Trigger (Fade In) ---
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        });
-        const hiddenElements = document.querySelectorAll('.fade-in-up');
-        hiddenElements.forEach((el) => observer.observe(el));
-
-        // --- 2. Hamburger Menu ---
-        const hamburger = document.querySelector(".hamburger");
-        const navMenu = document.querySelector(".nav-menu");
-
-        hamburger.addEventListener("click", () => {
-            hamburger.classList.toggle("active");
-            navMenu.classList.toggle("active");
-        });
-
-        // --- 3. Particle Background (Physics Based) ---
-        const canvas = document.getElementById('particleCanvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        let particlesArray = [];
-
-        // Mouse object
-        const mouse = {
-            x: null,
-            y: null,
-            radius: 150
-        };
-
-        window.addEventListener('mousemove', function (event) {
-            mouse.x = event.x;
-            mouse.y = event.y;
-        });
-
-        window.addEventListener('mouseout', function () {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        class Particle {
-            constructor(x, y, directionX, directionY, size, color) {
-                this.x = x;
-                this.y = y;
-                this.baseX = x;
-                this.baseY = y;
-                this.directionX = directionX;
-                this.directionY = directionY;
-                this.size = size;
-                this.color = color;
-                this.vx = directionX;
-                this.vy = directionY;
-                this.friction = 0.93;
-                this.maxSpeed = 2.3;
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-            }
-
-            update() {
-                // 1. Gently pull back toward home position
-                let homeDx = this.baseX - this.x;
-                let homeDy = this.baseY - this.y;
-                let homeDist = Math.sqrt(homeDx * homeDx + homeDy * homeDy) || 1;
-                const homeForce = 0.02;
-
-                this.vx += (homeDx / homeDist) * homeForce;
-                this.vy += (homeDy / homeDist) * homeForce;
-
-                // 2. Magnetic effect toward mouse when close
-                if (mouse.x !== null && mouse.y !== null) {
-                    let dx = mouse.x - this.x;
-                    let dy = mouse.y - this.y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < mouse.radius && distance > 10) {
-                        const forceDirectionX = dx / distance;
-                        const forceDirectionY = dy / distance;
-                        const force = (mouse.radius - distance) / mouse.radius;
-                        const magneticStrength = 0.18;
-
-                        this.vx += forceDirectionX * force * magneticStrength;
-                        this.vy += forceDirectionY * force * magneticStrength;
-                    }
-                }
-
-                // 3. Add slight base drift
-                this.vx += this.directionX * 0.01;
-                this.vy += this.directionY * 0.01;
-
-                // 4. Apply friction
-                this.vx *= this.friction;
-                this.vy *= this.friction;
-
-                // 5. Clamp speed
-                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-                if (speed > this.maxSpeed) {
-                    this.vx = (this.vx / speed) * this.maxSpeed;
-                    this.vy = (this.vy / speed) * this.maxSpeed;
-                }
-
-                // 6. Update position
-                this.x += this.vx;
-                this.y += this.vy;
-
-                // 7. Boundaries
-                if (this.x > canvas.width - this.size) {
-                    this.x = canvas.width - this.size;
-                    this.vx *= -0.8;
-                }
-                if (this.x < this.size) {
-                    this.x = this.size;
-                    this.vx *= -0.8;
-                }
-                if (this.y > canvas.height - this.size) {
-                    this.y = canvas.height - this.size;
-                    this.vy *= -0.8;
-                }
-                if (this.y < this.size) {
-                    this.y = this.size;
-                    this.vy *= -0.8;
-                }
-
-                this.draw();
-            }
-        }
-
-        function init() {
-            particlesArray = [];
-            let numberOfParticles = (canvas.height * canvas.width) / 9000;
-
-            for (let i = 0; i < numberOfParticles; i++) {
-                let size = (Math.random() * 2) + 1;
-                let x = Math.random() * (innerWidth - size * 2) + size * 2;
-                let y = Math.random() * (innerHeight - size * 2) + size * 2;
-                let directionX = (Math.random() * 0.6) - 0.3;
-                let directionY = (Math.random() * 0.6) - 0.3;
-                let color = '#3B82F6';
-
-                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
-            }
-        }
-
-        function connect() {
-            for (let a = 0; a < particlesArray.length; a++) {
-                for (let b = a + 1; b < particlesArray.length; b++) {
-                    let dx = particlesArray[a].x - particlesArray[b].x;
-                    let dy = particlesArray[a].y - particlesArray[b].y;
-                    let distance = dx * dx + dy * dy;
-
-                    if (distance < (canvas.width / 7) * (canvas.height / 7)) {
-                        let opacityValue = 1 - (distance / 20000);
-                        if (opacityValue <= 0) continue;
-
-                        ctx.strokeStyle = 'rgba(59, 130, 246,' + opacityValue + ')';
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animate() {
-            requestAnimationFrame(animate);
-            ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-            for (let i = 0; i < particlesArray.length; i++) {
-                particlesArray[i].update();
-            }
-            connect();
-        }
-
-        window.addEventListener('resize', function () {
-            canvas.width = innerWidth;
-            canvas.height = innerHeight;
-            init();
-        });
-
-        init();
-        animate();
-    </script>
-
 </body>
 
 </html>

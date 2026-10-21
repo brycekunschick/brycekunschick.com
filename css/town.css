@@ -1570,10 +1570,6 @@ kbd {
     text-shadow: 4px 4px 0 var(--accent-ink), 7px 7px 0 rgba(0, 0, 0, 0.35);
 }
 
-.title-sub span {
-    display: inline-block;
-}
-
 .title-sub {
     margin-top: 14px;
     font-size: clamp(16px, 2.4vw, 21px);

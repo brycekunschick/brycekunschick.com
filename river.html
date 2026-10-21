@@ -4,820 +4,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11203a">
-  <title>Ohio River @ Toronto — Fishing Forecast</title>
+  <meta name="theme-color" content="#F6F8FB">
+  <title>Ohio River</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/report.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <style>
-    :root {
-      --bg: #0a0f1c;
-      --panel: rgba(255, 255, 255, .045);
-      --brd: rgba(255, 255, 255, .09);
-      --txt: #e8eef7;
-      --muted: #90a3bd;
-      --accent: #38bdf8;
-      --accent2: #22d3ee;
-      --fish: #22c55e;
-      --marg: #f59e0b;
-      --skip: #ef4444;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      background: #0a0f1c radial-gradient(1200px 700px at 75% -15%, #16294b 0%, #0a0f1c 55%) fixed;
-    }
-
-    body {
-      color: var(--txt);
-      font-family: Inter, system-ui, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(1200px 700px at 75% -15%, #16294b 0%, #0a0f1c 55%) fixed;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-    }
-
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 30px 20px 70px;
-    }
-
-    /* header */
-    .title {
-      font-size: clamp(26px, 4vw, 36px);
-      font-weight: 800;
-      letter-spacing: -.02em;
-      background: linear-gradient(90deg, #7dd3fc, #22d3ee 55%, #34d399);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .sub {
-      color: var(--muted);
-      margin: 6px 0 0;
-      font-size: 14px;
-    }
-
-    /* hero */
-    .hero {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      justify-content: space-between;
-      margin: 22px 0 8px;
-      padding: 18px 20px;
-      border: 1px solid var(--brd);
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(56, 189, 248, .10), rgba(255, 255, 255, .02));
-    }
-
-    .hero .big {
-      font-size: 13px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-
-    .hero .val {
-      font-size: 20px;
-      font-weight: 700;
-      margin-top: 3px;
-    }
-
-    /* tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 24px 0 18px;
-    }
-
-    .tab {
-      cursor: pointer;
-      border: 1px solid var(--brd);
-      background: var(--panel);
-      color: var(--muted);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: .15s;
-    }
-
-    .tab:hover {
-      color: var(--txt);
-    }
-
-    .tab.active {
-      color: #06121f;
-      background: linear-gradient(90deg, #7dd3fc, #34d399);
-      border-color: transparent;
-    }
-
-    .panel {
-      display: none;
-      animation: fade .25s ease;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    @keyframes fade {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    /* cards */
-    .card {
-      border: 1px solid var(--brd);
-      background: var(--panel);
-      border-radius: 16px;
-      padding: 18px;
-      backdrop-filter: blur(6px);
-    }
-
-    /* grids */
-    .grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .g3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .g7 {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-      scroll-behavior: smooth;
-    }
-
-    .g7::-webkit-scrollbar {
-      display: none;
-    }
-
-    .g7 .card {
-      flex: 0 0 calc(40% - 6px);
-      min-width: 0;
-    }
-
-    @media(min-width:860px) {
-      .g7 .card {
-        flex: 0 0 calc(14.28% - 11px);
-      }
-    }
-
-    @media(max-width:860px) {
-      .g3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* forecast cards */
-    .fcard {
-      text-align: center;
-      padding: 14px 10px;
-    }
-
-    .fcard .day {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .fcard .date {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
-
-    /* chart */
-    .chartbox {
-      position: relative;
-      height: 340px;
-    }
-
-    .chartbox canvas {
-      -webkit-user-select: none;
-      user-select: none;
-      touch-action: pan-y;
-    }
-
-    /* badges */
-    .badge {
-      display: inline-block;
-      width: 44px;
-      height: 16px;
-      border-radius: 999px;
-      margin: 6px 0;
-    }
-
-    .v-FISH {
-      background: #5ee398;
-    }
-
-    .v-MARGINAL {
-      background: #fbbf52;
-    }
-
-    .v-SKIP {
-      background: #fb7185;
-    }
-
-    .conf {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
-    }
-
-    .fmeta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.5;
-    }
-
-    .fmeta b {
-      color: var(--txt);
-      font-weight: 600;
-    }
-
-    .rainpill {
-      display: inline-block;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, .14);
-      color: #7dd3fc;
-      margin-top: 4px;
-    }
-
-    .rainpill.hot {
-      background: rgba(245, 158, 11, .18);
-      color: #fbbf52;
-    }
-
-    /* gauge cards */
-    .gauge {
-      position: relative;
-      padding-bottom: 60px;
-    }
-
-    .gauge .lbl {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .gauge .view-graph {
-      position: absolute;
-      left: 18px;
-      bottom: 18px;
-      display: inline-block;
-      border: 1px solid var(--accent);
-      background: transparent;
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: .15s;
-    }
-
-    .gauge .view-graph:hover {
-      background: rgba(56, 189, 248, .12);
-    }
-
-    .gauge .num {
-      font-size: 30px;
-      font-weight: 800;
-      margin: 6px 0 2px;
-    }
-
-    .gauge .unit {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-right: 6px;
-      border: 1px solid var(--brd);
-      color: var(--muted);
-    }
-
-    .tag.up {
-      color: #fb7185;
-      border-color: rgba(239, 68, 68, .4);
-    }
-
-    .tag.dn {
-      color: #5ee398;
-      border-color: rgba(34, 197, 94, .4);
-    }
-
-    /* misc */
-    h2.sec {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 26px 0 12px;
-      color: #cfe0f2;
-    }
-
-    .note {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .legend {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 10px;
-    }
-
-    .legend i {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      margin-right: 6px;
-      vertical-align: -1px;
-    }
-
-    table.t {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    table.t th,
-    table.t td {
-      padding: 9px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--brd);
-    }
-
-    table.t th {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-
-    .bp {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--brd);
-      font-size: 14px;
-    }
-
-    .bp:last-child {
-      border: 0;
-    }
-
-    .bp .co {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .foot {
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-      margin-top: 34px;
-    }
-
-    a {
-      color: var(--accent);
-    }
-
-    .ant {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .outstrip {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .outchip {
-      border: 1px solid var(--brd);
-      background: var(--panel);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 13px;
-    }
-
-    .outchip b {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* gauge detail view */
-    .back {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .back:hover {
-      color: var(--accent);
-    }
-
-    .stats {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .stat {
-      flex: 1;
-      min-width: 150px;
-      border: 1px solid var(--brd);
-      background: var(--panel);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .stat .k {
-      font-size: 12px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
-
-    .stat .v {
-      font-size: 24px;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .stat .d {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .btn {
-      display: inline-block;
-      border: 1px solid var(--brd);
-      background: var(--panel);
-      color: var(--accent);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-    }
-
-    .empty {
-      color: var(--muted);
-      text-align: center;
-      padding: 60px 0;
-    }
-
-    /* timeframe toggle buttons (gauge detail) */
-    .tf-buttons {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tf-btn {
-      cursor: pointer;
-      border: 1px solid var(--accent);
-      background: transparent;
-      color: var(--accent);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .03em;
-      transition: .15s;
-    }
-
-    .tf-btn:hover {
-      background: rgba(56, 189, 248, .12);
-    }
-
-    .tf-btn.active {
-      background: var(--accent);
-      color: #06121f;
-    }
-
-    /* fixed refresh button */
-    #refresh-btn {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 50;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--brd);
-      background: var(--panel);
-      color: var(--muted);
-      font-size: 19px;
-      line-height: 1;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: .15s;
-    }
-
-    #refresh-btn:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    #refresh-btn:active {
-      transform: rotate(180deg);
-    }
-
-    /* loading overlay */
-    #loader {
-      position: fixed;
-      inset: 0;
-      background: #0a0f1c;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      gap: 18px;
-    }
-
-    .spinner {
-      width: 44px;
-      height: 44px;
-      border: 3px solid rgba(56, 189, 248, .2);
-      border-top-color: #38bdf8;
-      border-radius: 50%;
-      animation: spin .9s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .loader-label {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: .04em;
-    }
-
-    .loader-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .loader-step {
-      opacity: .35;
-      transition: .3s;
-    }
-
-    .loader-step.done {
-      opacity: 1;
-      color: #5ee398;
-    }
-
-    .loader-step.active {
-      opacity: 1;
-      color: #7dd3fc;
-    }
-
-    /* error */
-    .error-box {
-      border: 1px solid rgba(239, 68, 68, .4);
-      background: rgba(239, 68, 68, .08);
-      border-radius: 12px;
-      padding: 16px;
-      color: #fb7185;
-      font-size: 13px;
-      margin: 12px 0;
-    }
-  </style>
 </head>
 
 <body>
 
-  <!-- Loading overlay -->
   <div id="loader">
-    <div class="spinner"></div>
-    <div class="loader-label">Fetching river data…</div>
-    <div class="loader-steps">
-      <div class="loader-step" id="ls-clim">▸ GloFAS climatology (11-yr baseline)</div>
-      <div class="loader-step" id="ls-glofas">▸ GloFAS discharge forecast</div>
-      <div class="loader-step" id="ls-rain">▸ Upstream basin precipitation</div>
-      <div class="loader-step" id="ls-usgs">▸ USGS live gauges</div>
-    </div>
+    <div class="ripple"><span></span><span></span><span></span></div>
+    <ul id="loadsteps">
+      <li id="ls-clim">Seasonal baseline (GloFAS, 11 years)</li>
+      <li id="ls-glofas">Discharge forecast (GloFAS)</li>
+      <li id="ls-rain">Upstream basin rain (Open-Meteo)</li>
+      <li id="ls-usgs">River gauges (USGS)</li>
+      <li id="ls-build">Building charts</li>
+    </ul>
   </div>
 
-  <!-- fixed refresh button (top-right of screen) -->
-  <button id="refresh-btn" title="Refresh" aria-label="Refresh">↺</button>
+  <div class="wrap">
 
-  <!-- ===== DASHBOARD ===== -->
-  <div class="wrap" id="app" style="display:none">
-    <h1 class="title">Ohio River &middot; Toronto, OH</h1>
-    <p class="sub">7-day forecast &nbsp;|&nbsp; <span id="gen"></span></p>
-
-    <div class="hero" id="hero"></div>
-
-    <div class="tabs">
-      <div class="tab active" data-t="forecast">7-Day Forecast</div>
-      <div class="tab" data-t="now">Current Conditions</div>
-      <div class="tab" data-t="rain">Watershed Rain</div>
-      <div class="tab" data-t="how">How It Works</div>
+    <a class="home-link reveal" href="fishing.html">← All reports</a>
+    <div class="top reveal">
+      <div class="title-block">
+        <div class="title">Ohio River</div>
+        <div class="place">Toronto, OH · <a href="https://www.wkbn.com/weather-cameras/east-liverpool/" target="_blank" rel="noopener">Live camera ↗</a></div>
+      </div>
+      <div class="verdict-pill" id="vpill"><span class="pulse-dot"></span><span id="vword">…</span></div>
     </div>
 
-    <div class="panel active" id="p-forecast">
-      <div class="g7" id="fcards"></div>
-      <h2 class="sec">Discharge trajectory (m³/s) — model median, ensemble range &amp; seasonal normal</h2>
-      <div class="card">
-        <div class="chartbox"><canvas id="dischargeChart"></canvas></div>
-        <div class="legend">
-          <span><i style="background:#38bdf8"></i>Ensemble median</span>
-          <span><i style="background:rgba(56,189,248,.25)"></i>Likely range (p25–p75)</span>
-          <span><i style="background:#fb7185"></i>Worst-case (max)</span>
-          <span><i style="background:#94a3b8"></i>Normal (p50)</span>
-          <span><i style="background:#f59e0b"></i>High threshold (p90)</span>
+    <div class="wave-divider reveal" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="w1" d="M0 30 Q45 16 90 30 T180 30 T270 30 T360 30 T450 30 T540 30 T630 30 T720 30 T810 30 T900 30 T990 30 T1080 30 T1170 30 T1260 30 T1350 30 T1440 30 T1530 30 T1620 30 T1710 30 T1800 30 V60 H0 Z" />
+        <path class="w2" d="M0 40 Q45 27 90 40 T180 40 T270 40 T360 40 T450 40 T540 40 T630 40 T720 40 T810 40 T900 40 T990 40 T1080 40 T1170 40 T1260 40 T1350 40 T1440 40 T1530 40 T1620 40 T1710 40 T1800 40 V60 H0 Z" />
+      </svg>
+    </div>
+
+    <div class="err-banner" id="errbanner"></div>
+
+    <!-- stat cards -->
+    <div class="stats">
+      <div class="stat reveal"><div class="k">Discharge today</div><div class="v"><span id="s-q">—</span><small>m³/s</small></div><div class="d" id="s-q-d"></div></div>
+      <div class="stat reveal"><div class="k">Normal this time of year</div><div class="v"><span id="s-norm">—</span><small>m³/s</small></div><div class="d" id="s-norm-d"></div></div>
+      <div class="stat reveal"><div class="k">Upstream gauge</div><div class="v"><span id="s-lead">—</span><small>cfs</small></div><div class="d" id="s-lead-d">Ohio River @ Sewickley</div></div>
+      <div class="stat reveal"><div class="k">Best day this week</div><div class="v"><span id="s-best">—</span></div><div class="d" id="s-best-d"></div></div>
+      <div class="stat reveal"><div class="k">Basin rain · past 5 days</div><div class="v"><span id="s-rainpast">—</span><small>in</small></div><div class="d">avg of 4 upstream points</div></div>
+      <div class="stat reveal"><div class="k">Rain next 3 days</div><div class="v"><span id="s-rainfc">—</span><small>in</small></div><div class="d" id="s-rainfc-d"></div></div>
+    </div>
+
+    <!-- next 7 days -->
+    <div class="card reveal">
+      <h3>Next 7 days</h3>
+      <div class="outlook" id="outlook"></div>
+      <div class="later" id="later"></div>
+    </div>
+
+    <!-- discharge chart -->
+    <div class="card reveal">
+      <div class="chart-head">
+        <div>
+          <h3>River discharge</h3>
+          <div class="hint">GloFAS model median and ensemble range, against the seasonal normal for these dates</div>
         </div>
       </div>
-      <h2 class="sec">Outlook (days 8–11)</h2>
-      <div class="outstrip" id="outlook"></div>
-    </div>
-
-    <div class="panel" id="p-now">
-      <div class="grid g3" id="gauges"></div>
-      <p class="note" style="margin-top:18px">
-        These are the USGS gauges closest to Toronto, OH. Values are observed flow, in cubic
-        feet per second (cfs), collected in real time.
-      </p>
-    </div>
-
-    <div class="panel" id="p-rain">
-      <h2 class="sec" style="margin-top:6px">Upstream basin rainfall (in/day, stacked by sub-basin)</h2>
-      <div class="card">
-        <div class="chartbox"><canvas id="rainChart"></canvas></div>
-      </div>
-      <div class="grid g3" style="margin-top:16px">
-        <div class="card">
-          <h2 class="sec" style="margin:0 0 10px">Rain watch</h2>
-          <div id="rainwatch" class="note"></div>
-        </div>
-        <div class="card">
-          <h2 class="sec" style="margin:0 0 10px">Sub-basins sampled</h2>
-          <div id="basinlist"></div>
-        </div>
-        <div class="card">
-          <h2 class="sec" style="margin:0 0 10px">Travel lag</h2>
-          <p class="note" style="margin:0">
-            Headwater rain takes <b style="color:var(--txt)">~2–5 days</b> to reach Toronto
-            (leading edge ~1–2 days when flows are already high; full peak up to ~a week for big,
-            widespread events).
-          </p>
-        </div>
+      <div class="chart-box"><canvas id="dischargeChart"></canvas></div>
+      <div class="keys">
+        <span><i style="background:#2753D6"></i>Model median</span>
+        <span><i class="band" style="background:rgba(39,83,214,.16)"></i>Likely range (p25–p75)</span>
+        <span><i class="dash" style="border-color:#E5484D"></i>Worst case (max)</span>
+        <span><i class="dash" style="border-color:#A7ADB6"></i>Normal (p50)</span>
+        <span><i class="dash" style="border-color:#F59E0B"></i>High (p90)</span>
       </div>
     </div>
 
-    <div class="panel" id="p-how">
-      <div class="card">
-        <p class="note">
-          <b style="color:var(--txt)">Watch discharge, not height.</b> The New Cumberland &amp;
-          Pike Island lock-and-dams hold the river's <i>height</i> nearly constant, so stage is
-          useless. They don't mask <i>discharge</i> (flow), which is what tracks fast, muddy water.<br><br>
-          <b style="color:var(--txt)">Clarity is inferred.</b> No real-time turbidity sensor exists
-          near Toronto, so the verdict blends flow LEVEL (vs the season's normal) with DIRECTION
-          (mud rides the rising limb; water clears on the way down).<br><br>
-          <b style="color:var(--txt)">Rain is shown, not double-counted.</b> The GloFAS discharge
-          forecast already bakes in forecast rainfall + soil moisture + routing. The rain tab is
-          there to show the pulse coming and understand the lag — it isn't added
-          into the score again.
-        </p>
+    <!-- rain chart -->
+    <div class="card reveal">
+      <div class="chart-head">
+        <div>
+          <h3>Watershed rain</h3>
+          <div class="hint">Average of 4 points across the upstream basin (Pittsburgh, Allegheny and Mon headwaters, Beaver basin)</div>
+        </div>
       </div>
-      <h2 class="sec">How each day is scored</h2>
-      <div class="card">
-        <table class="t">
-          <tr>
-            <th>Ingredient</th>
-            <th>Rule</th>
-            <th>Points</th>
-          </tr>
-          <tr>
-            <td>Level (flow vs monthly normal)</td>
-            <td>≤ median / above normal / high / very high</td>
-            <td>0 / +1 / +2 / +3</td>
-          </tr>
-          <tr>
-            <td>Trend (hysteresis)</td>
-            <td>rising hard / rising / clearing</td>
-            <td>+2 / +1 / −1</td>
-          </tr>
-          <tr>
-            <td>Blow-out risk (ensemble)</td>
-            <td>p75 reaches "high", wide spread, or max ≥ 2.2× median</td>
-            <td>+1</td>
-          </tr>
-          <tr>
-            <td colspan="2"><b>Verdict</b></td>
-            <td>≤0 OK · 1–2 MARGINAL · ≥3 BAD</td>
-          </tr>
+      <div class="chart-box short"><canvas id="rainChart"></canvas></div>
+      <div class="legend-note" id="rain-note"></div>
+    </div>
+
+    <!-- gauges -->
+    <div class="card reveal">
+      <h3>Gauges</h3>
+      <div class="hint">The USGS gauges closest to Toronto. Sparklines show the last 14 days; open a gauge for its full chart, back to 180 days.</div>
+      <div class="gauges three" id="gauges"></div>
+    </div>
+
+    <!-- how it works -->
+    <details class="card how reveal">
+      <summary><h3>How this forecast works</h3></summary>
+      <div class="how-body">
+        <p><b>Watch discharge, not height.</b> The New Cumberland and Pike Island lock-and-dams hold the river's height
+          nearly constant, so stage is useless here. They don't mask discharge (flow), which is what tracks fast,
+          muddy water.</p>
+        <p><b>Clarity is inferred.</b> No real-time turbidity sensor exists near Toronto, so each day's verdict blends
+          the flow level (against the season's normal) with its direction: mud rides the rising limb, and the water
+          clears on the way down.</p>
+        <p><b>Rain is shown, not double-counted.</b> The GloFAS discharge forecast already bakes in forecast rain, soil
+          moisture, and routing. The rain chart is there to show the pulse coming and the lag. It isn't added into
+          the score again.</p>
+        <h4>How each day is scored</h4>
+        <table class="how-table">
+          <tr><th>Ingredient</th><th>Rule</th><th>Points</th></tr>
+          <tr><td>Level (flow vs monthly normal)</td><td>at or below median / above normal / high / very high</td><td>0 / +1 / +2 / +3</td></tr>
+          <tr><td>Trend</td><td>rising hard / rising / clearing</td><td>+2 / +1 / −1</td></tr>
+          <tr><td>Blow-out risk (ensemble)</td><td>p75 reaches "high", a wide spread, or max ≥ 2.2× median</td><td>+1</td></tr>
+          <tr><td colspan="2"><b>Verdict</b></td><td>≤0 OK · 1–2 marginal · ≥3 bad</td></tr>
         </table>
+        <p><b>Travel lag.</b> Headwater rain takes about 2–5 days to reach Toronto: the leading edge in 1–2 days when
+          flows are already high, and the full peak up to a week for big, widespread storms.</p>
+        <p class="how-cache" id="clim-status"></p>
       </div>
-      <div class="card" style="margin-top:14px">
-        <h2 class="sec" style="margin:0 0 10px">Climatology cache</h2>
-        <p class="note" id="clim-status"></p>
-      </div>
-    </div>
+    </details>
 
-    <div style="text-align:center;margin-top:30px">
-      <a href="https://www.wkbn.com/weather-cameras/east-liverpool/" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--brd);background:var(--panel);color:var(--muted);
-       padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none">
-        📷 Live Camera</a>
-      &nbsp;
-      <a href="https://waterdata.usgs.gov/monitoring-location/03109500/" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--brd);background:var(--panel);color:var(--muted);
-       padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none">
-        📊 USGS Gauge</a>
-    </div>
-    <p class="foot">Data: USGS NWIS · GloFAS/ECMWF via Open-Meteo</p>
+    <p class="foot">
+      <span>Data: USGS NWIS · GloFAS/ECMWF via Open-Meteo<span id="gen"></span></span>
+      <span><a href="fishing.html">All reports</a> · <a href="index.html">brycekunschick.com</a></span>
+    </p>
   </div>
 
-  <!-- ===== GAUGE DETAIL VIEW (in-page, live-fetched) ===== -->
-  <div class="wrap" id="detail" style="display:none">
-    <a class="back" id="d-back">&larr; Back to dashboard</a>
-    <h1 class="title" id="d-title" style="margin-top:14px"></h1>
-    <p class="sub" id="d-sub"></p>
-    <div class="stats" id="d-stats" style="margin-top:18px"></div>
-    <div class="tf-buttons" id="d-tf">
-      <button class="tf-btn" data-tf="1W">1W</button>
-      <button class="tf-btn" data-tf="1M">1M</button>
-      <button class="tf-btn" data-tf="3M">3M</button>
+  <!-- fullscreen gauge chart -->
+  <div class="fs-overlay" id="fsOverlay" role="dialog" aria-modal="true" aria-labelledby="fsLabel" hidden>
+    <div class="fs-bar"><button class="fs-iconbtn" id="fsTheme" aria-label="Switch to night mode"></button><button class="fs-iconbtn" id="fsClose" aria-label="Close">✕</button></div>
+    <div class="fs-top"><div><div class="fs-label" id="fsLabel">Discharge</div><div class="fs-value" id="fsValue">—</div><div class="fs-sub" id="fsSub"></div></div></div>
+    <div class="fs-chart"><canvas id="fsCanvas" aria-label="Discharge chart"></canvas></div>
+    <div class="fs-tfs five" id="fsTfs">
+      <button class="fs-tf" data-tf="7">7D</button><button class="fs-tf on" data-tf="14">14D</button><button class="fs-tf" data-tf="30">30D</button><button class="fs-tf" data-tf="90">90D</button><button class="fs-tf" data-tf="180">180D</button>
     </div>
-    <div class="card" id="d-card">
-      <div class="chartbox" style="height:420px"><canvas id="d-chart"></canvas></div>
+    <div class="fs-bottom">
+      <div class="fs-bname"><span id="fsSpan">Past 14 days</span><a id="fsUsgs" href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS ↗</a></div>
+      <div class="fs-stats">
+        <div class="fs-strow"><span>High</span><b id="fsStHigh">—</b></div><div class="fs-strow"><span>Low</span><b id="fsStLow">—</b></div>
+        <div class="fs-strow"><span>Average</span><b id="fsStAvg">—</b></div><div class="fs-strow"><span>24h change</span><b id="fsStChg">—</b></div>
+      </div>
     </div>
-    <div style="margin-top:18px">
-      <a class="btn" id="d-usgs" href="#" target="_blank" rel="noopener">View live data on USGS &#8599;</a>
-    </div>
-    <p class="foot">Data: USGS NWIS</p>
   </div>
 
   <script>
@@ -829,13 +162,11 @@
     const PULSE_LAG = 3;
     const CLIM_KEY = 'river_clim_v3';
     const CLIM_MAX_DAYS = 200;
-    const HISTORY_DAYS = 92;      // ~3 months for gauge detail
-    const HISTORY_STEP_HOURS = 1; // resample bucket size
 
     const USGS_SITES = {
-      '03086000': { label: 'Ohio R @ Sewickley', role: 'lead' },
-      '03107500': { label: 'Beaver R @ Beaver Falls', role: 'trib' },
-      '03109500': { label: 'Little Beaver Ck @ E.Liverpool (local tributary)', role: 'local' },
+      '03086000': { label: 'Ohio R @ Sewickley', name: 'Ohio River at Sewickley, PA', role: 'lead' },
+      '03107500': { label: 'Beaver R @ Beaver Falls', name: 'Beaver River at Beaver Falls, PA', role: 'trib' },
+      '03109500': { label: 'Little Beaver Ck @ E.Liverpool (local tributary)', name: 'Little Beaver Creek near East Liverpool, OH', role: 'local' },
     };
 
     const BASIN_POINTS = [
@@ -983,7 +314,7 @@
     async function getUSGSNow() {
       const sites = Object.keys(USGS_SITES).join(',');
       const url = `https://waterservices.usgs.gov/nwis/iv/?format=json`
-        + `&sites=${sites}&parameterCd=00060&period=P3D&siteStatus=all`;
+        + `&sites=${sites}&parameterCd=00060&period=P14D&siteStatus=all`;   // 14 days, for the sparklines
       const data = await getJSON(url);
       const out = {};
       for (const ts of (data.value?.timeSeries ?? [])) {
@@ -1002,7 +333,7 @@
         for (const p of pts) { if (Math.abs(p[0] - target) < Math.abs(best[0] - target)) best = p; }
         const dayAgo = best[1];
         const pct = dayAgo ? (latest - dayAgo) / dayAgo * 100 : 0;
-        out[site] = { cfs: latest, pct };
+        out[site] = { cfs: latest, pct, pts };
       }
       return out;
     }
@@ -1035,43 +366,6 @@
         }
       } catch (e) { }
       return '';
-    }
-
-    // ─── 4b. USGS 3-MONTH HISTORY (for the gauge detail view) ───────────────────
-    // Mirrors the old Python usgs_history(): instantaneous discharge resampled to
-    // hourly buckets (averaged), returned as [{t:"YYYY-MM-DD HH:00", q:cfs}, ...].
-    async function getUSGSHistory(site, days = HISTORY_DAYS, stepHours = HISTORY_STEP_HOURS) {
-      const end = new Date();
-      const start = addDays(end, -days);
-      const url = `https://waterservices.usgs.gov/nwis/iv/?format=json`
-        + `&sites=${site}&parameterCd=00060`
-        + `&startDT=${isoDate(start)}&endDT=${isoDate(end)}`;
-      const data = await getJSON(url);
-      const tsList = data.value?.timeSeries ?? [];
-      let series = tsList.find(s => s.variable?.variableCode?.[0]?.value === '00060') || tsList[0];
-      if (!series) return [];
-
-      const raw = [];
-      for (const v of series.values[0].value) {
-        const q = parseFloat(v.value);
-        if (isNaN(q) || q <= -999) continue;
-        raw.push([new Date(v.dateTime), q]);
-      }
-
-      // resample: average all readings within each stepHours bucket
-      const buckets = new Map();
-      for (const [t, q] of raw) {
-        const h = Math.floor(t.getHours() / stepHours) * stepHours;
-        const key = new Date(t.getFullYear(), t.getMonth(), t.getDate(), h, 0, 0, 0).getTime();
-        if (!buckets.has(key)) buckets.set(key, []);
-        buckets.get(key).push(q);
-      }
-      return [...buckets.keys()].sort((a, b) => a - b).map(k => {
-        const arr = buckets.get(k);
-        const dt = new Date(k);
-        const tstr = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())} ${pad2(dt.getHours())}:00`;
-        return { t: tstr, q: Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) };
-      });
     }
 
     // ─── SCORING LOGIC (mirrors Python exactly) ────────────────────────────────
@@ -1238,428 +532,633 @@
       };
     }
 
-    // ─── CHARTS (dashboard) ────────────────────────────────────────────────────
-    let dischargeChart = null, rainChartObj = null;
+    // ─── RENDER (same layout as the Cheat Lake report) ─────────────────────────
+    const $ = id => document.getElementById(id);
+    const VLABEL = { FISH: 'OK', MARGINAL: 'MARGINAL', SKIP: 'BAD' };
+    const VLEVEL = { FISH: 0, MARGINAL: 1, SKIP: 2 };
+    const LEVEL_COLOR = ['#059669', '#d97706', '#dc2626'];
+    const USGS_ROLE = { lead: 'main river, upstream', trib: 'tributary', local: 'local tributary' };
+    const fmt = n => (n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString());
+    const md = iso => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
+    const signed = (n, dp = 0) => `${n >= 0 ? '+' : ''}${n.toFixed(dp)}`;
 
+    function renderHero(p) {
+      const f = p.forecast[0];
+      if (!f) { $('vword').textContent = 'NO DATA'; return; }
+      $('vpill').className = `verdict-pill v${VLEVEL[f.verdict]}`;
+      $('vword').textContent = VLABEL[f.verdict];
+    }
+
+    function renderStats(p, rainData) {
+      const f = p.forecast[0];
+      const row = p.discharge[p.todayIndex];
+      if (f) {
+        $('s-q').textContent = fmt(f.q);
+        $('s-q-d').textContent = `${f.level} · ${f.trend}`;
+      }
+      if (f && row && row.clim_p50) {
+        $('s-norm').textContent = fmt(row.clim_p50);
+        const ratio = f.q / row.clim_p50;
+        $('s-norm-d').textContent = ratio >= 1.05 ? `today is ${ratio.toFixed(1)}× normal`
+          : ratio <= 0.95 ? `today is ${Math.round(ratio * 100)}% of normal` : 'today is about normal';
+      }
+      const lead = p.now.find(g => g.role === 'lead');
+      if (lead) {
+        $('s-lead').textContent = fmt(lead.cfs);
+        const el = $('s-lead-d');
+        el.textContent = `${signed(lead.pct)}% vs 24 h${lead.pctl ? ' · ' + lead.pctl : ''}`;
+        el.className = 'd ' + (lead.pct > 8 ? 'up' : lead.pct < -8 ? 'down' : '');
+      }
+      const best = p.headline.best;
+      $('s-best').textContent = best.length ? `${best[0].dayname} ${md(best[0].date)}` : 'None';
+      $('s-best-d').textContent = best.length > 1 ? `+${best.length - 1} more OK day${best.length > 2 ? 's' : ''}`
+        : best.length ? 'conditions OK' : 'no clearly clean day yet';
+
+      const todayStr = isoDate(today());
+      const sumIn = keep => mmToIn(Object.entries(rainData.basinAvg).filter(([d]) => keep(d)).reduce((a, [, v]) => a + v, 0));
+      $('s-rainpast').textContent = sumIn(d => d < todayStr).toFixed(2);
+      const in3 = isoDate(addDays(today(), 3));
+      $('s-rainfc').textContent = sumIn(d => d >= todayStr && d < in3).toFixed(2);
+      const rw = p.headline.rainWatch[0];
+      $('s-rainfc-d').textContent = rw ? `${inStr(rw.mm)} in ${md(rw.date)} → pulse ~${rw.arrive}` : 'no notable rain ahead';
+    }
+
+    function renderOutlook(p) {
+      $('outlook').innerHTML = p.forecast.map((f, i) => `<div class="day" title="${VLABEL[f.verdict]} · ${f.conf} confidence">
+          <div class="dn">${i === 0 ? 'Today' : f.dayname}</div>
+          <div class="dot" style="background:${LEVEL_COLOR[VLEVEL[f.verdict]]}"></div>
+          <div class="dv">${fmt(f.q)} m³/s</div>
+          <div class="dr">${f.level} · ${f.trend}</div>
+          <div class="dr">${inStr(f.rain)}″ rain · ${f.conf} conf</div>
+          ${f.upside && f.upside !== '-' ? `<div class="dx">${f.upside}</div>` : ''}
+        </div>`).join('');
+      $('later').innerHTML = p.outlook.length
+        ? '<span class="later-label">Days 8–11</span>' + p.outlook.map(o =>
+          `<span class="later-chip"><b>${o.dayname} ${md(o.date)}</b> · ${fmt(o.q)} m³/s · ${o.level}</span>`).join('')
+        : '';
+    }
+
+    // ─── CHARTS ────────────────────────────────────────────────────────────────
+    Chart.defaults.font.family = '"Schibsted Grotesk", system-ui, sans-serif';
+    Chart.defaults.color = '#6A717C';
+    Chart.defaults.borderColor = '#EEF1F5';
+    const TT_STYLE = {
+      backgroundColor: '#ffffff', titleColor: '#0E1116', bodyColor: '#3B414B',
+      borderColor: '#E3E6EB', borderWidth: 1, padding: 10, cornerRadius: 8,
+      titleFont: { weight: '600' },
+    };
+
+    // a dashed line and a small label where today falls
     const todayLinePlugin = {
       id: 'todayLine',
       afterDraw(chart) {
         const idx = chart.options.plugins.todayLine?.idx;
-        if (idx == null) return;
-        const labels = chart.data.labels;
-        if (!labels || idx >= labels.length) return;
-        const x = chart.scales.x.getPixelForValue(labels[idx]);
+        if (idx == null || idx < 0) return;
+        const x = chart.scales.x.getPixelForValue(idx);
         const { top, bottom } = chart.chartArea;
         const ctx = chart.ctx;
         ctx.save();
-        ctx.strokeStyle = 'rgba(255,255,255,.35)';
+        ctx.strokeStyle = 'rgba(14,17,22,.25)';
         ctx.setLineDash([4, 4]);
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(255,255,255,.6)';
-        ctx.font = '11px Inter';
-        ctx.fillText('today', x + 5, top + 13);
+        ctx.fillStyle = '#6A717C';
+        ctx.font = '11px "IBM Plex Mono", monospace';
+        ctx.fillText('today', x + 5, top + 12);
         ctx.restore();
-      }
+      },
     };
 
-    function buildCharts(payload) {
-      if (dischargeChart) { dischargeChart.destroy(); dischargeChart = null; }
-      if (rainChartObj) { rainChartObj.destroy(); rainChartObj = null; }
-
-      Chart.defaults.color = '#90a3bd';
-      Chart.defaults.font.family = 'Inter';
-      const gridc = 'rgba(255,255,255,.06)';
-
-      const d = payload.discharge;
-      const dl = d.map(r => r.date.slice(5));
-      dischargeChart = new Chart(document.getElementById('dischargeChart'), {
+    const charts = {};
+    function buildDischargeChart(p) {
+      charts.discharge?.destroy();
+      const d = p.discharge;
+      const round = v => (v == null ? null : Math.round(v));
+      charts.discharge = new Chart($('dischargeChart'), {
         type: 'line',
         data: {
-          labels: dl,
+          labels: d.map(r => md(r.date)),
           datasets: [
-            { label: 'p25', data: d.map(r => r.p25), borderColor: 'transparent', pointRadius: 0, fill: false },
+            { label: 'Likely low (p25)', data: d.map(r => round(r.p25)), borderColor: 'transparent', pointRadius: 0, fill: false },
+            { label: 'Likely high (p75)', data: d.map(r => round(r.p75)), borderColor: 'transparent', pointRadius: 0, backgroundColor: 'rgba(39,83,214,.12)', fill: '-1' },
+            { label: 'Worst case (max)', data: d.map(r => round(r.max)), borderColor: '#E5484D', borderWidth: 1.2, borderDash: [3, 3], pointRadius: 0, fill: false },
+            { label: 'Model median', data: d.map(r => round(r.median)), borderColor: '#2753D6', borderWidth: 2.5, pointRadius: 0, tension: .3, fill: false },
+            { label: 'Normal (p50)', data: d.map(r => r.clim_p50), borderColor: '#A7ADB6', borderWidth: 1.2, borderDash: [6, 4], pointRadius: 0, fill: false },
+            { label: 'High (p90)', data: d.map(r => r.clim_p90), borderColor: '#F59E0B', borderWidth: 1.2, borderDash: [6, 4], pointRadius: 0, fill: false },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            todayLine: { idx: p.todayIndex },
+            tooltip: { ...TT_STYLE, callbacks: { label: c => c.parsed.y == null ? null : ` ${c.dataset.label}: ${fmt(c.parsed.y)} m³/s` } },
+          },
+          scales: {
+            x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 11 }, grid: { display: false } },
+            y: { beginAtZero: true, title: { display: true, text: 'm³/s' }, ticks: { callback: v => v >= 1000 ? (v / 1000) + 'k' : v } },
+          },
+        },
+        plugins: [todayLinePlugin],
+      });
+    }
+
+    function buildRainChart(p) {
+      charts.rain?.destroy();
+      const rows = p.rain;
+      const inches = rows.map(r => mmToIn(r.basinAvg));
+      const past = rows.map((r, i) => (r.past ? inches[i] : null));
+      const ahead = rows.map((r, i) => (r.past ? null : inches[i]));
+      // notable rain (enough to send a pulse downstream) shows in amber
+      const notable = rows.map(r => r.basinAvg >= RAIN_NOTABLE);
+      charts.rain = new Chart($('rainChart'), {
+        type: 'bar',
+        data: {
+          labels: rows.map(r => md(r.date)),
+          datasets: [
+            { label: 'Past days', data: past, backgroundColor: rows.map((r, i) => notable[i] ? '#F59E0B' : '#2753D6'), borderRadius: 4 },
             {
-              label: 'p25-p75 range', data: d.map(r => r.p75), borderColor: 'transparent', pointRadius: 0,
-              backgroundColor: 'rgba(56,189,248,.18)', fill: '-1'
-            },
-            {
-              label: 'Worst-case (max)', data: d.map(r => r.max), borderColor: '#fb7185', borderWidth: 1,
-              borderDash: [3, 3], pointRadius: 0, fill: false
-            },
-            {
-              label: 'Median', data: d.map(r => r.median), borderColor: '#38bdf8', borderWidth: 2.5,
-              pointRadius: 0, tension: .3, fill: false
-            },
-            {
-              label: 'Normal (p50)', data: d.map(r => r.clim_p50), borderColor: '#94a3b8', borderWidth: 1,
-              borderDash: [6, 4], pointRadius: 0, fill: false
-            },
-            {
-              label: 'High (p90)', data: d.map(r => r.clim_p90), borderColor: '#f59e0b', borderWidth: 1,
-              borderDash: [6, 4], pointRadius: 0, fill: false
+              label: 'Forecast', data: ahead, borderRadius: 4, borderWidth: 1.5,
+              backgroundColor: rows.map((r, i) => notable[i] ? 'rgba(245,158,11,.45)' : 'rgba(56,189,248,.4)'),
+              borderColor: rows.map((r, i) => notable[i] ? '#F59E0B' : '#38BDF8'),
             },
           ],
         },
         options: {
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
+          responsive: true, maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            todayLine: { idx: payload.todayIndex },
-            tooltip: { callbacks: { label: c => c.dataset.label + ': ' + Math.round(c.parsed.y) + ' m³/s' } },
-          },
-          scales: {
-            x: { grid: { color: gridc } },
-            y: { grid: { color: gridc }, title: { display: true, text: 'm³/s' } },
-          },
-        },
-        plugins: [todayLinePlugin],
-      });
-
-      const r = payload.rain;
-      const rl = r.map(x => x.date.slice(5));
-      const bpNames = BASIN_POINTS.map(b => b.name);
-      const cols = ['#38bdf8', '#34d399', '#a78bfa', '#f59e0b'];
-      rainChartObj = new Chart(document.getElementById('rainChart'), {
-        type: 'bar',
-        data: {
-          labels: rl,
-          datasets: bpNames.map((n, i) => ({
-            label: n,
-            data: r.map(x => mmToIn(x.points[n])),
-            backgroundColor: cols[i % cols.length],
-            stack: 's', borderRadius: 3,
-          })),
-        },
-        options: {
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12 } },
-            todayLine: { idx: payload.rainTodayIndex },
-            tooltip: { mode: 'index', callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y.toFixed(2) + ' in' } },
-          },
-          scales: {
-            x: { stacked: true, grid: { color: gridc } },
-            y: { stacked: true, grid: { color: gridc }, title: { display: true, text: 'in / day' } },
-          },
-        },
-        plugins: [todayLinePlugin],
-      });
-    }
-
-    // ─── RENDER DASHBOARD ──────────────────────────────────────────────────────
-    function renderAll(payload, climInfo) {
-      document.getElementById('gen').textContent = payload.generated;
-
-      // hero
-      const h = payload.headline;
-      const best = h.best.map(f => f.dayname + ' ' + f.date.slice(5)).join(', ') || 'none clearly clean this week';
-      const avoid = h.avoid.map(f => f.dayname + ' ' + f.date.slice(5)).join(', ') || 'none';
-      let rw = '';
-      if (h.rainWatch.length) {
-        const rw0 = h.rainWatch[0];
-        rw = `<div><div class="big">Rain watch</div><div class="val">${inStr(rw0.mm)} in → pulse ~${rw0.arrive}</div></div>`;
-      }
-      document.getElementById('hero').innerHTML =
-        `<div><div class="big">Conditions OK</div><div class="val" style="color:#5ee398">${best}</div></div>` +
-        `<div><div class="big">Avoid</div><div class="val" style="color:#fb7185">${avoid}</div></div>` + rw;
-
-      // forecast cards
-      const VLABEL = { FISH: 'OK', MARGINAL: 'MARGINAL', SKIP: 'BAD' };
-      document.getElementById('fcards').innerHTML = payload.forecast.map(f => {
-        const rp = f.rain > 0 ? `<div class="rainpill ${f.notable ? 'hot' : ''}">🌧 ${inStr(f.rain)} in</div>` : '';
-        const up = (f.upside && f.upside !== '-') ? `<div class="fmeta"><b>${f.upside}</b></div>` : '';
-        return `<div class="card fcard">
-      <div class="day">${f.dayname}</div><div class="date">${f.date.slice(5)}</div>
-      <div class="badge v-${f.verdict}" title="${VLABEL[f.verdict] || ''}"></div>
-      <div class="conf">${f.conf} conf</div>
-      <div class="fmeta"><b>${f.q}</b> m³/s<br>${f.level} · ${f.trend}</div>
-      ${rp}${up}</div>`;
-      }).join('');
-
-      // outlook
-      document.getElementById('outlook').innerHTML = payload.outlook.map(o =>
-        `<div class="outchip"><b>${o.dayname} ${o.date.slice(5)}</b>${o.q} m³/s · ${o.level}</div>`
-      ).join('') || '<span class="note">No extended outlook available.</span>';
-
-      // gauges — each card has a "View Graph" button to the in-page #gauge/SITE detail view
-      document.getElementById('gauges').innerHTML = payload.now.map(g => {
-        const dir = g.pct > 5 ? 'up' : (g.pct < -5 ? 'dn' : '');
-        const arrow = g.pct > 5 ? '▲' : (g.pct < -5 ? '▼' : '▬');
-        return `<div class="card gauge">
-      <div class="lbl">${g.label}</div>
-      <div class="num">${g.cfs.toLocaleString()} <span class="unit">cfs</span></div>
-      <span class="tag ${dir}">${arrow} ${g.trend} (${g.pct > 0 ? '+' : ''}${g.pct}%/24h)</span>
-      <span class="tag">${g.pctl || '—'}</span>
-      <a class="view-graph" href="#gauge/${g.site}">View Graph</a>
-    </div>`;
-      }).join('');
-
-      // rain watch + basins
-      document.getElementById('rainwatch').innerHTML = payload.headline.rainWatch.length
-        ? payload.headline.rainWatch.map(r =>
-          `🌧 <b style="color:var(--txt)">${inStr(r.mm)} in</b> basin rain ~${r.date.slice(5)}` +
-          ` → expect a discharge pulse at Toronto <b style="color:var(--txt)">~${r.arrive}</b>`
-        ).join('<br><br>')
-        : `No notable rain (≥${inStr(RAIN_NOTABLE, 1)} in) in the upstream basin this week.`;
-
-      document.getElementById('basinlist').innerHTML = BASIN_POINTS.map(b =>
-        `<div class="bp"><span>${b.name}</span><span class="co">${b.lat}, ${b.lon}</span></div>`
-      ).join('');
-
-      // clim cache status
-      const cs = document.getElementById('clim-status');
-      if (climInfo.fromCache) {
-        cs.textContent = `Using cached 11-year baseline (${climInfo.ageDays} days old, refreshes every ${CLIM_MAX_DAYS} days). Cached in your browser's localStorage.`;
-      } else {
-        cs.textContent = `Just rebuilt the 11-year climatology baseline and cached it in your browser. Next rebuild in ~${CLIM_MAX_DAYS} days.`;
-      }
-
-      // charts
-      buildCharts(payload);
-
-      // tabs
-      document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
-        t.classList.add('active');
-        document.getElementById('p-' + t.dataset.t).classList.add('active');
-      });
-    }
-
-    // ─── GAUGE DETAIL VIEW (live, in-page) ─────────────────────────────────────
-    const historyCache = {};   // site -> full 3-month resampled history (session cache)
-    let detailChart = null;
-    let detailFullH = [];      // full 3-month series for the gauge currently open
-    let detailTf = '1W';       // active timeframe
-    const TF_DAYS = { '1W': 7, '1M': 30, '3M': 92 };
-    const TF_LABEL = { '1W': '1-wk', '1M': '1-mo', '3M': '3-mo' };
-    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-    function fmtMD(t) { return MON[+t.slice(5, 7) - 1] + ' ' + (+t.slice(8, 10)); } // "Jun 15"
-    function fmtMon(t) { return MON[+t.slice(5, 7) - 1]; }                          // "Jun"
-
-    // slice the full 3-month series down to the selected window (no refetch)
-    function sliceWindow(H, tf) {
-      if (tf === '3M' || !H.length) return H;
-      const lastT = H[H.length - 1].t;                  // "YYYY-MM-DD HH:00"
-      const anchor = new Date(lastT.replace(' ', 'T'));
-      const cut = addDays(anchor, -TF_DAYS[tf]);
-      const cutStr = `${cut.getFullYear()}-${pad2(cut.getMonth() + 1)}-${pad2(cut.getDate())} ${pad2(cut.getHours())}:00`;
-      return H.filter(p => p.t >= cutStr);
-    }
-
-    // which indices get an x-axis tick, and how each is labelled, per timeframe
-    function buildTicks(D, tf, isMobile) {
-      const dayStarts = [];
-      D.forEach((p, i) => { if (p.t.slice(11) === '00:00') dayStarts.push(i); });
-      if (tf === '1W') {
-        // a label every other day
-        return { idxs: dayStarts.filter((_, k) => k % 2 === 0), labeller: i => fmtMD(D[i].t) };
-      }
-      if (tf === '1M') {
-        // the date at the start of each week
-        return { idxs: dayStarts.filter((_, k) => k % 7 === 0), labeller: i => fmtMD(D[i].t) };
-      }
-      // 3M: mobile = first of each month; wider desktop = every 7th day (more labels)
-      if (isMobile) {
-        return { idxs: dayStarts.filter(i => D[i].t.slice(8, 10) === '01'), labeller: i => fmtMon(D[i].t) };
-      }
-      return { idxs: dayStarts.filter((_, k) => k % 7 === 0), labeller: i => fmtMD(D[i].t) };
-    }
-
-    function renderGaugeChart(fullH, tf) {
-      const statsEl = document.getElementById('d-stats');
-      const card = document.getElementById('d-card');
-
-      if (detailChart) { detailChart.destroy(); detailChart = null; }
-
-      if (!fullH.length) {
-        statsEl.innerHTML = '';
-        card.innerHTML = '<div class="empty">No USGS data available for this period.</div>';
-        return;
-      }
-
-      const D = sliceWindow(fullH, tf);
-
-      // (re)build the canvas each render so re-entry works after an error/empty state
-      card.innerHTML = '<div class="chartbox" style="height:420px"><canvas id="d-chart"></canvas></div>';
-
-      const qs = D.map(p => p.q), latest = D[D.length - 1];
-      const mn = Math.min(...qs), mx = Math.max(...qs);
-      const mnp = D.find(p => p.q === mn), mxp = D.find(p => p.q === mx);
-      const lbl = TF_LABEL[tf];
-      statsEl.innerHTML =
-        `<div class="stat"><div class="k">Latest</div><div class="v">${latest.q.toLocaleString()}</div><div class="d">cfs · ${latest.t}</div></div>` +
-        `<div class="stat"><div class="k">${lbl} low</div><div class="v">${mn.toLocaleString()}</div><div class="d">cfs · ${mnp.t}</div></div>` +
-        `<div class="stat"><div class="k">${lbl} high</div><div class="v">${mx.toLocaleString()}</div><div class="d">cfs · ${mxp.t}</div></div>`;
-
-      const ctx = document.getElementById('d-chart');
-      const grad = ctx.getContext('2d').createLinearGradient(0, 0, 0, 420);
-      grad.addColorStop(0, 'rgba(56,189,248,.35)');
-      grad.addColorStop(1, 'rgba(56,189,248,0)');
-      Chart.defaults.color = '#90a3bd';
-      Chart.defaults.font.family = 'Inter';
-
-      const isMobile = window.innerWidth < 600;
-      const { idxs, labeller } = buildTicks(D, tf, isMobile);
-
-      detailChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: D.map(p => p.t),
-          datasets: [{
-            label: 'Discharge (cfs)', data: qs, borderColor: '#38bdf8', borderWidth: 2,
-            pointRadius: 0, tension: .25, fill: true, backgroundColor: grad
-          }]
-        },
-        options: {
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { display: false },
-            tooltip: { callbacks: { title: i => D[i[0].dataIndex].t, label: c => c.parsed.y.toLocaleString() + ' cfs' } }
-          },
-          scales: {
-            x: {
-              grid: { color: 'rgba(255,255,255,.06)' },
-              afterBuildTicks: a => { if (idxs.length) a.ticks = idxs.map(i => ({ value: i })); },
-              ticks: {
-                autoSkip: false, maxRotation: 0, minRotation: 0,
-                callback: v => (typeof v === 'number' && D[v]) ? labeller(v) : ''
-              }
+            todayLine: { idx: p.rainTodayIndex },
+            tooltip: {
+              ...TT_STYLE,
+              callbacks: {
+                label: c => c.parsed.y == null ? null : ` ${c.dataset.label}: ${c.parsed.y.toFixed(2)}″ basin average`,
+                afterBody: items => {
+                  const r = rows[items[0].dataIndex];
+                  return BASIN_POINTS.map(b => `   ${b.name}: ${mmToIn(r.points[b.name]).toFixed(2)}″`);
+                },
+              },
             },
-            y: { grid: { color: 'rgba(255,255,255,.06)' }, title: { display: true, text: 'cfs' } }
-          }
-        }
+          },
+          scales: {
+            x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 }, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, title: { display: true, text: 'inches / day' } },
+          },
+        },
+        plugins: [todayLinePlugin],
+      });
+      const rw = p.headline.rainWatch;
+      $('rain-note').innerHTML = (rw.length
+        ? rw.map(r => `<b>${inStr(r.mm)} in</b> around ${md(r.date)} → expect a pulse at Toronto <b>~${r.arrive}</b>.`).join(' ')
+        : `No notable rain (≥${inStr(RAIN_NOTABLE, 1)} in a day) in the upstream basin this week.`)
+        + ` Amber = notable rain. Water takes about ${PULSE_LAG} days to reach Toronto.`;
+    }
+
+    // ─── GAUGES ────────────────────────────────────────────────────────────────
+    // hourly averages of the 15-minute readings keep the lines smooth: [[Date, cfs]] → [{t, v}]
+    function hourly(pts) {
+      const buckets = new Map();
+      for (const [t, v] of pts) {
+        const k = Math.floor(t.getTime() / 3600e3);
+        if (!buckets.has(k)) buckets.set(k, []);
+        buckets.get(k).push(v);
+      }
+      return [...buckets.keys()].sort((a, b) => a - b).map(k => {
+        const a = buckets.get(k);
+        return { t: k * 3600e3 + 1800e3, v: a.reduce((x, y) => x + y, 0) / a.length };
       });
     }
 
-    function setTimeframe(tf) {
-      detailTf = tf;
-      document.querySelectorAll('#d-tf .tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === tf));
-      if (detailFullH.length) renderGaugeChart(detailFullH, tf);
+    const EXPAND_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+
+    function renderGauges(p, nowGauges) {
+      const sites = Object.keys(USGS_SITES);
+      for (const site of sites) if (nowGauges[site]?.pts?.length) fs.recent[site] = hourly(nowGauges[site].pts);
+      $('gauges').innerHTML = sites.map(site => {
+        const info = USGS_SITES[site];
+        const g = p.now.find(x => x.site === site);
+        const delta = g ? `${signed(g.pct)}% / 24 h${g.pctl ? ' · ' + g.pctl : ''}` : 'no recent reading';
+        const canOpen = !!fs.recent[site];
+        return `<div class="gauge${canOpen ? ' can-open' : ''}" data-site="${site}">
+          ${canOpen ? `<button class="gauge-open" type="button" aria-label="Open the ${info.name} chart">${EXPAND_ICON}</button>` : ''}
+          <div class="gn">${info.label.replace(' (local tributary)', '')}</div><div class="gr">${USGS_ROLE[info.role]}</div>
+          <div class="gv">${g ? fmt(g.cfs) : '—'} <small>cfs</small></div>
+          <div class="gd">${delta}</div>
+          <div class="spark-box"><canvas id="spark-${site}"></canvas></div>
+          <a class="gl" href="https://waterdata.usgs.gov/monitoring-location/${site}/" target="_blank" rel="noopener">USGS ${site} ↗</a>
+        </div>`;
+      }).join('');
+
+      for (const site of sites) {
+        if (!fs.recent[site]) continue;
+        const vals = fs.recent[site].map(p => p.v);
+        new Chart($(`spark-${site}`), {
+          type: 'line',
+          data: { labels: vals.map((_, i) => i), datasets: [{ data: vals, borderColor: '#38bdf8', borderWidth: 1.6, pointRadius: 0, tension: .35, fill: true, backgroundColor: 'rgba(56,189,248,.12)' }] },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: { duration: 900 },
+            plugins: { legend: { display: false }, tooltip: { enabled: false } },
+            scales: { x: { display: false }, y: { display: false } },
+          },
+        });
+      }
     }
 
-    async function showGaugeDetail(site) {
-      const info = USGS_SITES[site];
-      if (!info) { location.hash = ''; return; }
+    // ─── FULLSCREEN GAUGE CHART ────────────────────────────────────────────────
+    // The same smooth view as Cheat Lake's inflow chart: open a gauge, pick a time frame up to 180 days, and drag
+    // across the line to read any point. Drawn by hand on a canvas so the line can morph between time frames.
+    const fs = {
+      el: null, canvas: null, ctx: null, open: false, site: null,
+      tf: 14, cols: null, prev: null, pendingTf: null, reduce: false,
+      animT0: 0, animDur: 380, revealT0: 0, revealDur: 600,
+      scrub: null, lastIdx: -1, raf: 0, w: 0, h: 0, returnFocus: null,
+      recent: {},   // site → hourly [{t, v}]: the 14 days loaded with the page
+      long: {},     // site → hourly [{t, v}]: 180 days, fetched the first time that gauge opens
+      dark: (() => { try { return localStorage.getItem('river_fs_dark') === '1'; } catch (e) { return false; } })(),
+    };
 
-      document.getElementById('app').style.display = 'none';
-      document.getElementById('detail').style.display = '';
-      window.scrollTo(0, 0);
+    // 180 days for one gauge, fetched once per visit (USGS serves long periods from its archive host)
+    const longLoads = {};
+    function loadLong(site) {
+      longLoads[site] ??= getJSON(`https://nwis.waterservices.usgs.gov/nwis/iv/?format=json&sites=${site}&parameterCd=00060&period=P180D`)
+        .then(data => {
+          const pts = [];
+          for (const ts of (data.value?.timeSeries ?? [])) {
+            for (const v of ts.values[0].value) {
+              const q = parseFloat(v.value);
+              if (!isNaN(q) && q > -999) pts.push([new Date(v.dateTime), q]);
+            }
+          }
+          pts.sort((a, b) => a[0] - b[0]);
+          // the page's own 14 days stay as the newest stretch, so the current reading matches the gauge card
+          const recent = fs.recent[site] ?? [];
+          const start = recent.length ? recent[0].t : Infinity;
+          fs.long[site] = hourly(pts).filter(p => p.t < start).concat(recent);
+        })
+        .catch(e => { delete longLoads[site]; throw e; });
+      return longLoads[site];
+    }
 
-      document.getElementById('d-title').textContent = info.label;
-      document.getElementById('d-sub').textContent =
-        `USGS gauge ${site} · discharge (cfs), hourly`;
-      document.getElementById('d-usgs').href =
-        `https://waterdata.usgs.gov/monitoring-location/USGS-${site}/`;
+    function fsSeries(tf) {
+      const src = (tf <= 14 ? fs.recent : fs.long)[fs.site];
+      if (!src?.length) return null;
+      const cut = src[src.length - 1].t - tf * 86400e3;
+      return src.filter(p => p.t >= cut);
+    }
 
-      // reset to the default timeframe for the newly opened gauge
-      detailFullH = [];
-      detailTf = '1W';
-      document.querySelectorAll('#d-tf .tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === '1W'));
+    const FS_SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    const FS_MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
 
-      // loading state
-      if (detailChart) { detailChart.destroy(); detailChart = null; }
-      document.getElementById('d-stats').innerHTML = '';
-      document.getElementById('d-card').innerHTML =
-        '<div class="empty"><div class="spinner" style="margin:0 auto 14px"></div>Loading history…</div>';
+    function fsPalette() {
+      return fs.dark
+        ? { line: '#4d9bff', cross: '#3c5a85', fillTop: 'rgba(77,155,255,.20)', dotRing: '#0a1322' }
+        : { line: '#2753D6', cross: '#a9c3e2', fillTop: 'rgba(39,83,214,.14)', dotRing: '#ffffff' };
+    }
 
-      let H = historyCache[site];
-      try {
-        if (!H) { H = await getUSGSHistory(site); historyCache[site] = H; }
-      } catch (e) {
-        document.getElementById('d-card').innerHTML =
-          `<div class="error-box">❌ Couldn't load history: ${e.message}<br><br>USGS may be busy — try again in a moment.</div>`;
+    function fsApplyTheme() {
+      fs.el.classList.toggle('dark', fs.dark);
+      $('fsTheme').innerHTML = fs.dark ? FS_SUN : FS_MOON;
+      $('fsTheme').setAttribute('aria-label', fs.dark ? 'Switch to day mode' : 'Switch to night mode');
+    }
+
+    const fsColCount = () => Math.min(900, Math.max(180, Math.round(fs.w)));
+
+    // Average down to at most N points (one per column), then resample to N equal-time columns of pixel y,
+    // so one time frame's shape can morph into the next.
+    function fsColumns(raw, N, h) {
+      if (!raw || raw.length < 2) return null;
+      let pts = raw;
+      if (raw.length > N) {
+        const r0 = raw[0].t, span = raw[raw.length - 1].t - r0;
+        const sv = new Float64Array(N), st = new Float64Array(N), n = new Uint32Array(N);
+        for (const p of raw) {
+          const k = Math.min(N - 1, Math.floor((p.t - r0) / span * N));
+          sv[k] += p.v; st[k] += p.t; n[k]++;
+        }
+        pts = [];
+        for (let k = 0; k < N; k++) if (n[k]) pts.push({ t: st[k] / n[k], v: sv[k] / n[k] });
+      }
+      const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+      let mn = Infinity, mx = -Infinity;
+      for (const p of pts) { if (p.v < mn) mn = p.v; if (p.v > mx) mx = p.v; }
+      const pad = (mx - mn) * .1 || mx * .1 || 1;
+      mn = Math.max(0, mn - pad); mx += pad;
+      const ys = new Float32Array(N);
+      let j = 0;
+      for (let i = 0; i < N; i++) {
+        const t = t0 + (t1 - t0) * i / (N - 1);
+        while (j < pts.length - 2 && pts[j + 1].t < t) j++;
+        const a = pts[j], b = pts[j + 1] || a;
+        const f = b.t === a.t ? 0 : Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t)));
+        ys[i] = h - ((a.v + (b.v - a.v) * f) - mn) / (mx - mn) * h;
+      }
+      return { ys, pts, raw, t0, t1, mn, mx };
+    }
+
+    function fsResize() {
+      const box = fs.canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      fs.w = Math.max(1, Math.round(box.width));
+      fs.h = Math.max(1, Math.round(box.height));
+      fs.canvas.width = fs.w * dpr;
+      fs.canvas.height = fs.h * dpr;
+      fs.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fs.cols = fsColumns(fsSeries(fs.tf), fsColCount(), fs.h);
+      fs.prev = null;
+    }
+
+    const ease = x => 1 - Math.pow(1 - x, 3);
+
+    // the line as it's drawn right now: part-way through a morph, or settled
+    function fsCurrentYs() {
+      if (!fs.cols) return null;
+      const a = Math.min(1, (performance.now() - fs.animT0) / fs.animDur);
+      if (!fs.prev || a >= 1 || fs.reduce) return fs.cols.ys;
+      const e = ease(a), N = fs.cols.ys.length, out = new Float32Array(N);
+      for (let i = 0; i < N; i++) out[i] = fs.prev[i] + (fs.cols.ys[i] - fs.prev[i]) * e;
+      return out;
+    }
+
+    function fsScene(ys, alpha) {
+      const ctx = fs.ctx, w = fs.w, h = fs.h, P = fsPalette();
+      const N = ys.length, sx = i => i / (N - 1) * w;
+      ctx.globalAlpha = alpha;
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, P.fillTop);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath();
+      ctx.moveTo(0, ys[0]);
+      for (let i = 1; i < N; i++) ctx.lineTo(sx(i), ys[i]);
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(0, ys[0]);
+      for (let i = 1; i < N; i++) ctx.lineTo(sx(i), ys[i]);
+      ctx.strokeStyle = P.line; ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    function fsDrawCross() {
+      const s = fs.scrub, ctx = fs.ctx, P = fsPalette();
+      ctx.beginPath(); ctx.moveTo(s.x, 0); ctx.lineTo(s.x, fs.h);
+      ctx.strokeStyle = P.cross; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(s.x, s.y, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = P.line; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = P.dotRing; ctx.stroke();
+    }
+
+    function fsFrame(now) {
+      if (!fs.open) return;
+      const ctx = fs.ctx;
+      ctx.clearRect(0, 0, fs.w, fs.h);
+      if (fs.cols) {
+        const a = Math.min(1, (now - fs.animT0) / fs.animDur);
+        const fading = fs.reduce && fs.prev && a < 1;   // reduced motion: cross-fade rather than morph
+        const alpha = fading ? ease(a) : 1;
+        const ys = fsCurrentYs();
+        if (fading) fsScene(fs.prev, 1 - alpha);
+        if (fs.scrub) {
+          fsScene(ys, .3 * alpha);                      // dimmed past the pointer
+          ctx.save(); ctx.beginPath(); ctx.rect(0, 0, fs.scrub.x, fs.h); ctx.clip();
+          fsScene(ys, alpha); ctx.restore();
+          fsDrawCross();
+        } else {
+          const r = ease(Math.min(1, (now - fs.revealT0) / fs.revealDur));
+          if (fs.reduce) fsScene(ys, alpha * r);        // fades in
+          else if (r < 1) {                             // draws itself on, left to right
+            ctx.save(); ctx.beginPath(); ctx.rect(0, 0, fs.w * r, fs.h); ctx.clip();
+            fsScene(ys, 1); ctx.restore();
+          } else fsScene(ys, alpha);
+        }
+      }
+      fs.raf = requestAnimationFrame(fsFrame);
+    }
+
+    function fsHeaderIdle() {
+      const c = fs.cols;
+      if (!c) { $('fsValue').textContent = '—'; $('fsSub').textContent = ''; return; }
+      // the line is hourly averages, but the headline is the latest reading, same as the gauge card
+      const g = STATE?.now.find(x => x.site === fs.site);
+      const first = c.raw[0].v, last = g ? g.cfs : c.raw[c.raw.length - 1].v;
+      $('fsValue').innerHTML = `${fmt(last)}<small> cfs</small>`;
+      if (fs.pendingTf) { $('fsSub').textContent = `Loading ${fs.pendingTf} days from USGS…`; return; }
+      if (first > 0) {
+        const diff = last - first, up = diff >= 0;
+        const pct = Math.abs(diff / first * 100);
+        $('fsSub').innerHTML = `<span style="color:var(${up ? '--fsu' : '--fsd'});font-weight:600">` +
+          `${up ? '▲' : '▼'} ${fmt(Math.abs(diff))} (${pct >= 10 ? pct.toFixed(0) : pct.toFixed(1)}%)</span> past ${fs.tf} days`;
+      } else $('fsSub').textContent = `past ${fs.tf} days`;
+    }
+
+    // high, low, and average over the time frame; the 24-hour change matches the gauge card
+    function fsStats() {
+      $('fsSpan').textContent = `Past ${fs.tf} days`;
+      const c = fs.cols;
+      if (!c) return;
+      let hi = -Infinity, lo = Infinity, sum = 0;
+      for (const p of c.raw) { if (p.v > hi) hi = p.v; if (p.v < lo) lo = p.v; sum += p.v; }
+      $('fsStHigh').textContent = fmt(hi) + ' cfs';
+      $('fsStLow').textContent = fmt(lo) + ' cfs';
+      $('fsStAvg').textContent = fmt(sum / c.raw.length) + ' cfs';
+      const g = STATE?.now.find(x => x.site === fs.site), chg = $('fsStChg');
+      chg.textContent = g ? `${signed(g.pct)}%` : '—';
+      chg.style.color = g ? `var(${g.pct >= 0 ? '--fsu' : '--fsd'})` : '';
+    }
+
+    function fsHeaderScrub(p) {
+      $('fsValue').innerHTML = `${fmt(p.v)}<small> cfs</small>`;
+      const d = new Date(p.t);
+      $('fsSub').textContent = d.toLocaleDateString([], {
+        weekday: 'short', month: 'short', day: 'numeric',
+        year: d.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined,
+      }) + (fs.tf <= 30 ? ` · ${d.toLocaleTimeString([], { hour: 'numeric' })}` : '');
+    }
+
+    function fsScrubAt(clientX) {
+      if (!fs.cols) return;
+      const rect = fs.canvas.getBoundingClientRect();
+      const frac = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const { pts, t0, t1, mn, mx } = fs.cols;
+      const t = t0 + frac * (t1 - t0);
+      let lo = 0, hi = pts.length - 1;                  // nearest point in time (there can be gaps)
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid].t < t) lo = mid; else hi = mid; }
+      const i = t - pts[lo].t <= pts[hi].t - t ? lo : hi, p = pts[i];
+      fs.scrub = { x: (p.t - t0) / (t1 - t0) * fs.w, y: fs.h - (p.v - mn) / (mx - mn) * fs.h };
+      if (i !== fs.lastIdx) {
+        fs.lastIdx = i;
+        try { navigator.vibrate?.(1); } catch (e) { }
+      }
+      fsHeaderScrub(p);
+    }
+
+    function fsMarkTf(tf) {
+      document.querySelectorAll('#fsTfs .fs-tf').forEach(b => b.classList.toggle('on', +b.dataset.tf === tf));
+    }
+
+    function fsSetTF(tf) {
+      if (!fs.open) return;
+      fsMarkTf(tf);
+      if (tf > 14 && !fs.long[fs.site]) {
+        // the long history isn't here yet: wait for it, then morph
+        const site = fs.site;
+        fs.pendingTf = tf;
+        fsHeaderIdle();
+        loadLong(site).then(() => {
+          if (fs.open && fs.site === site && fs.pendingTf === tf) fsSetTF(tf);
+        }, () => {
+          if (fs.open && fs.site === site && fs.pendingTf === tf) {
+            fs.pendingTf = null;
+            fsMarkTf(fs.tf);
+            $('fsSub').textContent = `Couldn't reach USGS for ${tf} days. Try again in a moment.`;
+          }
+        });
         return;
       }
-      detailFullH = H;
-      renderGaugeChart(detailFullH, detailTf);
+      fs.pendingTf = null;
+      const next = fsColumns(fsSeries(tf), fsColCount(), fs.h);
+      if (!next) return;
+      fs.prev = fsCurrentYs();
+      fs.cols = next;
+      fs.tf = tf;
+      fs.animT0 = performance.now();
+      fs.scrub = null; fs.lastIdx = -1;
+      fsHeaderIdle();
+      fsStats();
     }
 
-    // ─── ROUTER ────────────────────────────────────────────────────────────────
-    function router() {
-      const m = location.hash.match(/^#gauge\/(\d+)$/);
-      if (m && USGS_SITES[m[1]]) {
-        showGaugeDetail(m[1]);
-      } else {
-        document.getElementById('detail').style.display = 'none';
-        // only reveal the dashboard once the loader is gone
-        if (document.getElementById('loader').style.display === 'none') {
-          document.getElementById('app').style.display = '';
-        }
-      }
+    function fsShow(site) {
+      if (fs.open || !fs.recent[site]?.length) return;
+      fs.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      fs.revealDur = fs.reduce ? 450 : 600;
+      fs.animDur = fs.reduce ? 300 : 380;
+      fs.site = site; fs.tf = 14; fs.pendingTf = null; fs.prev = null;
+      fsMarkTf(14);
+      $('fsLabel').textContent = USGS_SITES[site].name;
+      $('fsUsgs').textContent = `USGS ${site} ↗`;
+      $('fsUsgs').href = `https://waterdata.usgs.gov/monitoring-location/${site}/`;
+      fs.returnFocus = document.activeElement;
+      fs.el.hidden = false;
+      document.body.classList.add('fs-lock');
+      fs.open = true;
+      fsResize();
+      fs.revealT0 = performance.now();
+      fs.scrub = null; fs.lastIdx = -1;
+      fsHeaderIdle();
+      fsStats();
+      cancelAnimationFrame(fs.raf);
+      fs.raf = requestAnimationFrame(fsFrame);
+      $('fsClose').focus({ preventScroll: true });
+      // a phone's back gesture closes the chart instead of leaving the report
+      try { history.pushState({ fsGauge: site }, ''); } catch (e) { }
+      loadLong(site).catch(() => { });   // have the long history ready before a longer time frame is picked
     }
-    window.addEventListener('hashchange', router);
-    document.getElementById('d-back').addEventListener('click', e => {
-      e.preventDefault();
-      location.hash = '';
-    });
-    document.querySelectorAll('#d-tf .tf-btn').forEach(b => {
-      b.addEventListener('click', () => setTimeframe(b.dataset.tf));
-    });
-    document.getElementById('refresh-btn').addEventListener('click', () => location.reload());
 
-    // ─── MAIN ──────────────────────────────────────────────────────────────────
+    function fsHide(fromHistory) {
+      if (!fs.open) return;
+      fs.open = false;
+      fs.pendingTf = null;
+      cancelAnimationFrame(fs.raf);
+      fs.el.hidden = true;
+      document.body.classList.remove('fs-lock');
+      if (!fromHistory && history.state?.fsGauge) history.back();
+      fs.returnFocus?.focus?.({ preventScroll: true });
+    }
+
+    (function fsInit() {
+      fs.el = $('fsOverlay');
+      fs.canvas = $('fsCanvas');
+      fs.ctx = fs.canvas.getContext('2d');
+      fsApplyTheme();
+      $('fsClose').addEventListener('click', () => fsHide(false));
+      $('fsTheme').addEventListener('click', () => {
+        fs.dark = !fs.dark;
+        try { localStorage.setItem('river_fs_dark', fs.dark ? '1' : '0'); } catch (e) { }
+        fsApplyTheme();
+      });
+      window.addEventListener('popstate', () => fsHide(true));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && fs.open) fsHide(false); });
+      window.addEventListener('resize', () => { if (fs.open) { fsResize(); fs.scrub = null; fsHeaderIdle(); } });
+      $('fsTfs').addEventListener('click', e => {
+        const b = e.target.closest('.fs-tf');
+        if (b) fsSetTF(parseInt(b.dataset.tf, 10));
+      });
+      const cv = fs.canvas;
+      const clear = () => { fs.scrub = null; fs.lastIdx = -1; fsHeaderIdle(); };
+      cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); fsScrubAt(e.clientX); });
+      cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) fsScrubAt(e.clientX); });
+      cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') clear(); });
+      cv.addEventListener('pointercancel', clear);
+      cv.addEventListener('pointerleave', clear);
+      // a gauge opens from its button or anywhere on the card (the USGS link still goes to USGS)
+      $('gauges').addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        const card = e.target.closest('.gauge.can-open');
+        if (card) fsShow(card.dataset.site);
+      });
+    })();
+
+    let STATE = null;
+    function renderAll(p, climInfo, rainData, nowGauges) {
+      STATE = p;
+      renderHero(p);
+      renderStats(p, rainData);
+      renderOutlook(p);
+      buildDischargeChart(p);
+      buildRainChart(p);
+      renderGauges(p, nowGauges);
+      $('gen').textContent = ` · Updated ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+      $('clim-status').textContent = climInfo.fromCache
+        ? `The 11-year seasonal baseline is cached in your browser (${climInfo.ageDays} days old; it rebuilds every ${CLIM_MAX_DAYS} days).`
+        : `The 11-year seasonal baseline was just rebuilt and cached in your browser. It rebuilds every ${CLIM_MAX_DAYS} days.`;
+    }
+
+    // ─── BOOT ──────────────────────────────────────────────────────────────────
     async function main() {
-      try {
-        // 1. Climatology (may be from cache)
-        stepActive('ls-clim');
-        const climInfo = await getClimatology();
-        stepDone('ls-clim');
+      const errors = [];
+      const track = (id, promise) => {
+        stepActive(id);
+        return promise.then(v => { stepDone(id); return v; });
+      };
+      // the model, its baseline, and the rain are required; the gauges are a bonus
+      const [climInfo, series, rainData, nowGauges] = await Promise.all([
+        track('ls-clim', getClimatology()),
+        track('ls-glofas', getGloFASSeries(7, 14)),
+        track('ls-rain', getRainDetail(5, 14)),
+        track('ls-usgs', getUSGSNow().catch(e => { errors.push(`USGS gauges: ${e.message}`); return {}; })),
+      ]);
+      const pctileResults = await Promise.allSettled(
+        Object.keys(USGS_SITES).map(async site => [site, nowGauges[site] ? await getUSGSPercentile(site, nowGauges[site].cfs) : ''])
+      );
+      const pctiles = {};
+      for (const r of pctileResults) if (r.status === 'fulfilled') pctiles[r.value[0]] = r.value[1];
 
-        // 2. GloFAS series
-        stepActive('ls-glofas');
-        const series = await getGloFASSeries(7, 14);
-        stepDone('ls-glofas');
+      stepActive('ls-build');
+      const payload = await buildPayload(climInfo.clim, series, rainData, nowGauges, pctiles);
+      renderAll(payload, climInfo, rainData, nowGauges);
+      stepDone('ls-build');
 
-        // 3. Precipitation
-        stepActive('ls-rain');
-        const rainData = await getRainDetail(5, 14);
-        stepDone('ls-rain');
-
-        // 4. USGS live gauges + percentiles (parallel)
-        stepActive('ls-usgs');
-        const nowGauges = await getUSGSNow();
-        const pctileResults = await Promise.allSettled(
-          Object.keys(USGS_SITES).map(async site => {
-            if (!nowGauges[site]) return [site, ''];
-            const p = await getUSGSPercentile(site, nowGauges[site].cfs);
-            return [site, p];
-          })
-        );
-        const pctiles = {};
-        for (const r of pctileResults) {
-          if (r.status === 'fulfilled') pctiles[r.value[0]] = r.value[1];
-        }
-        stepDone('ls-usgs');
-
-        // 5. Build payload + render
-        const payload = await buildPayload(climInfo.clim, series, rainData, nowGauges, pctiles);
-
-        // Show app
-        document.getElementById('loader').style.display = 'none';
-        document.getElementById('app').style.display = '';
-        renderAll(payload, climInfo);
-
-        // Honor any #gauge/SITE hash present at load time
-        router();
-
-      } catch (err) {
-        document.querySelector('.loader-label').textContent = 'Error loading data';
-        document.querySelector('.loader-steps').innerHTML =
-          `<div class="error-box">❌ ${err.message}<br><br>
-       Check your internet connection and try refreshing.<br>
-       Some APIs may be temporarily unavailable.</div>
-       <div style="margin-top:12px"><a href="" style="color:#38bdf8">↺ Retry</a></div>`;
-        console.error(err);
+      if (errors.length) {
+        const el = $('errbanner');
+        el.style.display = 'block';
+        el.textContent = `Some sources failed, so this shows what loaded. (${errors.join(' · ')})`;
       }
+
+      document.querySelectorAll('.reveal').forEach((el, i) => el.style.animationDelay = `${i * 70}ms`);
+      document.body.classList.add('ready');
+      const l = $('loader');
+      l.classList.add('gone');
+      setTimeout(() => l.remove(), 650);
     }
 
-    main();
+    main().catch(e => {
+      console.error(e);
+      $('loader').innerHTML = `<div class="load-error">Couldn't load the river data: ${e.message}</div>
+        <button class="pill on" onclick="location.reload()">Try again</button>`;
+    });
   </script>
 </body>
 

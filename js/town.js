@@ -1879,8 +1879,8 @@
     };
 
     const BRYCE_LINES = [
-        ["I'm a Data Solutions Specialist at Maxim Crane Works. It's a lot of Power BI and cloud data these days."],
-        ['Before Maxim, I was a BI Developer at Halliburton. I built automated pipelines with Alteryx on SAP ECC and S/4.'],
+        ["I'm an IT Data Engineer at Maxim Crane Works. It's a lot of Power BI and cloud data these days."],
+        ['Before Maxim, I was a Business Intelligence Analyst at Halliburton. I built automated pipelines with Alteryx on SAP ECC and S/4.'],
         ['I changed my major twice at WVU before landing on Management Information Systems. Turns out I love data and automation.'],
         ['My options trading algorithm pulls live quotes from the Robinhood API. When it spots a pricing inefficiency, it places a limit order by itself.'],
         ['I backtest every trading strategy before it goes live. Returns are nice, but I watch the max drawdown.'],
@@ -2819,7 +2819,7 @@
         player.dir = 'left';
         await say([
             'Oh, hey! You made it.',
-            "I'm Bryce Kunschick. I'm a data automation developer and algorithmic trader.",
+            "I'm Bryce Kunschick. I'm a data automation developer.",
             'This little town is my website. Every building is a part of it.',
             'My house has my story, the Project Lab has my projects, and the Post Office has my contact info.',
             touch

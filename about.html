@@ -1,233 +1,224 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Bryce Kunschick</title>
+    <title>About | Bryce Kunschick</title>
+    <meta name="description"
+        content="Bryce Kunschick's journey: Canon-McMillan, West Virginia University, Halliburton, and Maxim Crane Works.">
+    <link rel="canonical" href="https://brycekunschick.com/about">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bryce Kunschick">
+    <meta property="og:title" content="About | Bryce Kunschick">
+    <meta property="og:description" content="Bryce Kunschick's journey: Canon-McMillan, West Virginia University, Halliburton, and Maxim Crane Works.">
+    <meta property="og:url" content="https://brycekunschick.com/about">
+    <meta property="og:image" content="https://brycekunschick.com/img/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bryce Kunschick, data automation developer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#FBFBFC">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="manifest" href="img/site.webmanifest">
+    <script src="js/site.js" defer></script>
 </head>
 
-<body>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="navbar">
-        <div class="container nav-container">
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="index.html" class="wordmark">Bryce Kunschick</a>
 
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-
-            <a href="index.html" class="logo">
-                <span class="logo-initials">BK</span>
-                <span class="logo-text">Bryce Kunschick</span>
-            </a>
-
-            <a href="contact.html" class="mobile-contact-btn">Contact</a>
-
-            <nav class="nav-menu">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="about.html" class="nav-link active">About Me</a>
-                <a href="fishing-dashboard.html" class="nav-link">Fishing Dashboard</a>
-                <a href="my-projects.html" class="nav-link">My Projects</a>
-                <a href="contact.html" class="nav-link btn-nav-cta desktop-cta">Contact</a>
+            <nav class="site-nav" aria-label="Primary">
+                <a href="about.html" aria-current="page">About</a>
+                <a href="my-projects.html">Projects</a>
+                <a href="fishing-dashboard.html">Fishing Dashboard</a>
+                <a href="contact.html">Contact</a>
+                <a href="index.html" class="game-link" data-mode="game"><svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 4h10v1h1v1h1v5h-1v1h-3v-1H5v1H2v-1H1V6h1V5h1zM4 7v1H3v1h1v1h1V9h1V8H5V7zm7 0v1h1V7zm-1 2v1h1V9zm2 0v1h1V9z" />
+                    </svg>Game Mode</a>
             </nav>
 
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+                <span class="menu-toggle-open">Menu</span>
+                <span class="menu-toggle-close">Close</span>
+            </button>
         </div>
     </header>
 
-    <section class="page-header">
-        <div class="container">
-            <h1 class="highlight">My Journey</h1>
-            <p>From Pennsylvania to the Rockies and back again.</p>
+    <div class="menu" id="menu" hidden>
+        <nav class="wrap menu-inner" aria-label="Mobile">
+            <a href="index.html">Home</a>
+            <a href="about.html" aria-current="page">About</a>
+            <a href="my-projects.html">Projects</a>
+            <a href="fishing-dashboard.html">Fishing Dashboard</a>
+            <a href="alto.html">ALTO Research</a>
+            <a href="contact.html">Contact</a>
+            <a href="index.html" data-mode="game">Game Mode</a>
+        </nav>
+        <div class="wrap menu-foot">
+            <a href="mailto:kunschickbryce@gmail.com">kunschickbryce@gmail.com</a>
+            <span>
+                <a href="https://github.com/brycekunschick" target="_blank" rel="noopener"><svg class="i-brand" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+                <a href="https://www.linkedin.com/in/brycekunschick/" target="_blank" rel="noopener"><svg class="i-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01z"/></svg>LinkedIn</a>
+            </span>
         </div>
-    </section>
+    </div>
 
-    <section class="timeline-section">
+    <main id="main">
 
-        <div class="timeline-tracker">
-            <div class="tracker-date" id="trackerDate">2016</div>
-            <div class="tracker-bar">
-                <div class="tracker-progress" id="trackerProgress"></div>
+        <!-- Page intro -->
+        <section class="page-intro wrap" aria-labelledby="page-title">
+            <p class="page-label mono intro-in">About</p>
+            <h1 id="page-title" class="intro-in" style="--d: 80ms">My journey</h1>
+            <p class="lede intro-in" style="--d: 220ms">From Pennsylvania to the Rockies and back again.</p>
+        </section>
+
+        <!-- Timeline: a line down the middle fills in as you scroll; stops alternate sides -->
+        <section class="journey wrap" aria-label="Timeline">
+            <div class="journey-tracker" aria-hidden="true">
+                <span class="journey-tracker-date mono">2016 – 2020</span>
+                <span class="journey-tracker-bar"><span class="journey-tracker-fill"></span></span>
             </div>
-        </div>
 
-        <div class="container timeline-container">
-            <div class="timeline-line"></div>
+            <div class="journey-track">
+                <div class="journey-line" aria-hidden="true"><span class="journey-fill"></span></div>
 
-            <div class="timeline-item" data-date="2016 - 2020">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content slide-in-left">
-                    <div class="content-header">
-                        <img src="img/canonmcmillan.png" alt="Canon McMillan Logo" class="timeline-logo">
-                        <div>
-                            <h3>Canon-McMillan High School</h3>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Canonsburg, PA</span>
-                            <span class="date-badge">2016 - May 2020</span>
-                        </div>
-                    </div>
-                    <p>I went to high school in my hometown of Canonsburg, PA. I played on the baseball team and worked
-                        at TopGolf.</p>
+                <ol class="journey-list">
+                    <li class="stop" data-date="2016 – 2020">
+                        <span class="stop-dot" aria-hidden="true"></span>
+                        <article class="stop-card" data-reveal>
+                            <div class="stop-head">
+                                <span class="stop-logo"><img src="img/logo-canonmcmillan.webp" alt="" width="88"
+                                        height="88" loading="lazy"></span>
+                                <div>
+                                    <p class="stop-date mono">2016 – May 2020</p>
+                                    <h2>Canon-McMillan High School</h2>
+                                    <p class="stop-place">Canonsburg, PA</p>
+                                </div>
+                            </div>
+                            <p>I went to high school in my hometown of Canonsburg, PA. I played on the baseball team and
+                                worked at TopGolf.</p>
+                        </article>
+                    </li>
+
+                    <li class="stop" data-date="2020 – 2024">
+                        <span class="stop-dot" aria-hidden="true"></span>
+                        <article class="stop-card" data-reveal>
+                            <div class="stop-head">
+                                <span class="stop-logo"><img src="img/logo-wvu.webp" alt="" width="88" height="88"
+                                        loading="lazy"></span>
+                                <div>
+                                    <p class="stop-date mono">Aug 2020 – May 2024</p>
+                                    <h2>West Virginia University</h2>
+                                    <p class="stop-place">Morgantown, WV</p>
+                                </div>
+                            </div>
+                            <p>I got my undergraduate education at WVU. After changing my major twice, I finally got it
+                                right when I picked Management Information Systems (MIS), as I soon discovered I loved
+                                working with data and automation. I also had minors in Finance and Data Analytics.</p>
+                            <p>Outside of classes, I loved enjoying the hiking and fishing that West Virginia had to
+                                offer. Most weekends I would venture out into the nearby mountains and explore new
+                                places.</p>
+                        </article>
+                    </li>
+
+                    <li class="stop" data-date="Summer 2023">
+                        <span class="stop-dot is-minor" aria-hidden="true"></span>
+                        <article class="stop-card" data-reveal>
+                            <div class="stop-head">
+                                <span class="stop-logo"><img src="img/logo-halliburton.webp" alt="" width="88"
+                                        height="88" loading="lazy"></span>
+                                <div>
+                                    <p class="stop-date mono">May 2023 – Aug 2023 <span class="stop-tag">Internship</span>
+                                    </p>
+                                    <h2>Finance Technology Intern</h2>
+                                    <p class="stop-place">Halliburton · Houston, TX</p>
+                                </div>
+                            </div>
+                            <p>Over this summer, I completed an internship at Halliburton in Houston, TX. I learned a lot
+                                about working in finance and the technologies behind it.</p>
+                            <p>I researched the company’s upcoming SAP ERP migration, and helped with the implementation of
+                                SAP Concur for Travel and Expense processes.</p>
+                        </article>
+                    </li>
+
+                    <li class="stop" data-date="2024 – 2025">
+                        <span class="stop-dot" aria-hidden="true"></span>
+                        <article class="stop-card" data-reveal>
+                            <div class="stop-head">
+                                <span class="stop-logo"><img src="img/logo-halliburton.webp" alt="" width="88"
+                                        height="88" loading="lazy"></span>
+                                <div>
+                                    <p class="stop-date mono">Jun 2024 – Nov 2025</p>
+                                    <h2>Business Intelligence Analyst</h2>
+                                    <p class="stop-place">Halliburton · Fort Lupton, CO</p>
+                                </div>
+                            </div>
+                            <p>After graduating college, I started a full-time position at Halliburton. I supported
+                                accounting teams across the globe by automating their processes and creating automated
+                                data pipelines.</p>
+                            <p>Using Alteryx, I created automated workflows connected to SAP ECC and S/4, as well as other
+                                data sources, to automate reporting. I also developed reports in Power BI to support
+                                Accounting functions and empower data-driven decisions.</p>
+                        </article>
+                    </li>
+
+                    <li class="stop" data-date="2025 – Now">
+                        <span class="stop-dot" aria-hidden="true"></span>
+                        <article class="stop-card" data-reveal>
+                            <div class="stop-head">
+                                <span class="stop-logo"><img src="img/logo-maxim.webp" alt="" width="88" height="88"
+                                        loading="lazy"></span>
+                                <div>
+                                    <p class="stop-date mono">Dec 2025 – Present <span class="stop-tag is-now">Current</span>
+                                    </p>
+                                    <h2>IT Data Engineer</h2>
+                                    <p class="stop-place">Maxim Crane Works · Canonsburg, PA</p>
+                                </div>
+                            </div>
+                            <p>I started a new position at Maxim Crane Works. I support various business functions by
+                                developing Power BI reports and working with cloud data architecture.</p>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Contact -->
+    <footer class="contact" aria-labelledby="contact-title">
+        <div class="contact-panel">
+            <div class="wrap contact-inner">
+                <p class="contact-label mono" data-reveal>Contact</p>
+                <h2 id="contact-title" data-reveal>Feel free to reach out.</h2>
+                <a class="contact-email" href="mailto:kunschickbryce@gmail.com"
+                    data-reveal>kunschickbryce@gmail.com</a>
+                <div class="contact-links" data-reveal>
+                    <a href="https://www.linkedin.com/in/brycekunschick/" target="_blank" rel="noopener"><svg class="i-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01z"/></svg>LinkedIn<svg class="i-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" /></svg></a>
+                    <a href="https://github.com/brycekunschick" target="_blank" rel="noopener"><svg class="i-brand" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub<svg class="i-ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" /></svg></a>
+                    <a href="contact.html">Contact form</a>
                 </div>
-            </div>
-
-            <div class="timeline-item" data-date="2020 - 2024">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content slide-in-right">
-                    <div class="content-header">
-                        <img src="img/WVU.png" alt="WVU Logo" class="timeline-logo">
-                        <div>
-                            <h3>West Virginia University</h3>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Morgantown, WV</span>
-                            <span class="date-badge">Aug 2020 - May 2024</span>
-                        </div>
-                    </div>
-                    <p>I got my undergraduate education at WVU. After changing my major twice, I finally got it right
-                        when I picked Management Information Systems (MIS), as I soon discovered I loved working with
-                        data and automation. I also had minors in Finance and Data Analytics.</p>
-                    <p class="mt-2">Outside of classes, I loved enjoying the hiking and fishing that West Virginia had
-                        to offer. Most weekends I would venture out into the nearby mountains and explore new places.
-                    </p>
+                <div class="contact-foot">
+                    <span>&copy; 2026 Bryce Kunschick</span>
+                    <a href="#top">Back to top</a>
                 </div>
-            </div>
-
-            <div class="timeline-item internship" data-date="Summer 2023">
-                <div class="timeline-dot internship-dot"></div>
-                <div class="timeline-content slide-in-left">
-                    <div class="content-header">
-                        <img src="img/Halliburton.png" alt="Halliburton Logo" class="timeline-logo">
-                        <div>
-                            <h3>Finance Technology Intern</h3>
-                            <span class="company">Halliburton</span>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Houston, TX</span>
-                            <span class="date-badge badge-accent">May 2023 - Aug 2023</span>
-                        </div>
-                    </div>
-                    <p>Over this summer, I completed an internship at Halliburton in Houston, TX. I learned a lot about
-                        working in finance and the technologies behind it.
-                    </p>
-                    <p class="mt-2">I researched the company's upcoming SAP ERP
-                        migration, and helped with the implementation of SAP Concur for Travel and Expense processes.
-                    </p>
-                </div>
-            </div>
-
-            <div class="timeline-item" data-date="2024 - 2025">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content slide-in-right">
-                    <div class="content-header">
-                        <img src="img/Halliburton.png" alt="Halliburton Logo" class="timeline-logo">
-                        <div>
-                            <h3>Business Intelligence Developer</h3>
-                            <span class="company">Halliburton</span>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Fort Lupton, CO</span>
-                            <span class="date-badge">Jun 2024 - Nov 2025</span>
-                        </div>
-                    </div>
-                    <p>After graduating college, I started a full time position at Halliburton. I supported accounting
-                        teams
-                        across the globe by automating their processes, and creating automated data pipelines. mostly
-                        dealing with data, and creating Power BI
-                        reports to assist with procedures and empower data-driven decisions.</p>
-                    <p class="mt-2">Using Alteryx, I created automated workflows connected to SAP ECC and S4, as well as
-                        other data sources, to automate reporting. I also developed reports in Power BI to support
-                        Accounting functions and empower data-driven decisions.
-                    </p>
-                </div>
-            </div>
-
-            <div class="timeline-item" data-date="2025 - Present">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content slide-in-left">
-                    <div class="content-header">
-                        <img src="img/maxim.png" alt="Maxim Logo" class="timeline-logo">
-                        <div>
-                            <h3>Data Solutions Specialist</h3>
-                            <span class="company">Maxim Crane Works</span>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Canonsburg, PA</span>
-                            <span class="date-badge badge-blue">Dec 2025 - Current</span>
-                        </div>
-                    </div>
-                    <p>I started a new position at Maxim Crane Works. I support various business functions by developing
-                        Power BI reports and working with cloud data architecture.</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <footer>
-        <div class="container footer-container">
-            <div class="footer-left">
-                <p>&copy; 2025 Bryce Kunschick</p>
-                <a href="mailto:kunschickbryce@gmail.com" class="footer-email">kunschickbryce@gmail.com</a>
-            </div>
-            <div class="footer-right">
-                <a href="https://www.linkedin.com/in/brycekunschick/" target="_blank"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/brycekunschick" target="_blank"><i class="fab fa-github"></i></a>
             </div>
         </div>
     </footer>
-
-    <script>
-        // Hamburger Menu
-        const hamburger = document.querySelector(".hamburger");
-        const navMenu = document.querySelector(".nav-menu");
-
-        hamburger.addEventListener("click", () => {
-            hamburger.classList.toggle("active");
-            navMenu.classList.toggle("active");
-        });
-
-        // Timeline Animation & Tracker Logic
-        const observerOptions = {
-            threshold: 0.2,
-            rootMargin: "0px 0px -100px 0px"
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-
-                    // Update Tracker Date
-                    const dateText = entry.target.getAttribute('data-date');
-                    if (dateText) {
-                        document.getElementById('trackerDate').textContent = dateText;
-                    }
-                }
-            });
-        }, observerOptions);
-
-        const items = document.querySelectorAll('.timeline-item'); // Observe the item wrapper, not just content
-        items.forEach((el) => observer.observe(el));
-
-        // Scroll Progress Bar Logic
-        window.addEventListener('scroll', () => {
-            const timelineSection = document.querySelector('.timeline-section');
-            const sectionTop = timelineSection.offsetTop;
-            const sectionHeight = timelineSection.clientHeight;
-            const scrollY = window.scrollY;
-            const windowHeight = window.innerHeight;
-
-            // Calculate progress through timeline section
-            let percent = ((scrollY + windowHeight / 2) - sectionTop) / sectionHeight * 100;
-
-            // Clamp between 0 and 100
-            percent = Math.max(0, Math.min(100, percent));
-
-            document.getElementById('trackerProgress').style.height = percent + '%';
-        });
-    </script>
 </body>
 
 </html>

@@ -1,0 +1,7 @@
+# brycekunschick.com
+User-agent: *
+# the private fishing-conditions pages stay out of search
+Disallow: /river
+Disallow: /cheat
+
+Sitemap: https://brycekunschick.com/sitemap.xml
