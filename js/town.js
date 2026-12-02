@@ -1879,7 +1879,7 @@
     };
 
     const BRYCE_LINES = [
-        ["I'm an IT Data Engineer at Maxim Crane Works. It's a lot of Power BI and cloud data these days."],
+        ["I'm an IT Data Analyst at Maxim Crane Works. It's a lot of Power BI and cloud data these days."],
         ['Before Maxim, I was a Business Intelligence Analyst at Halliburton. I built automated pipelines with Alteryx on SAP ECC and S/4.'],
         ['I changed my major twice at WVU before landing on Management Information Systems. Turns out I love data and automation.'],
         ['My options trading algorithm pulls live quotes from the Robinhood API. When it spots a pricing inefficiency, it places a limit order by itself.'],
