@@ -346,7 +346,7 @@
       const today = new Date();
       const m = today.getMonth() + 1, d = today.getDate();
       const url = `https://waterservices.usgs.gov/nwis/stat/?format=rdb`
-        + `&sites=${site}&statReportType=daily&statTypeCd=p10,p50,p90&parameterCd=00060`;
+        + `&sites=${site}&statReportType=daily&statTypeCd=all&parameterCd=00060`;   // asking for p90 alone returns it blank
       try {
         const r = await fetch(url);
         const txt = await r.text();
